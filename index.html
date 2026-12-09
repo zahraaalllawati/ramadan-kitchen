@@ -2,7 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) { const l = document.createElement("link"); l.rel = "manifest"; l.href = "manifest.webmanifest"; document.head.appendChild(l); }</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ramadan">
+<meta name="application-name" content="Ramadan Kitchen">
+<meta name="theme-color" content="#c8102e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#8e0c22" media="(prefers-color-scheme: dark)">
 <title>Ramadan Kitchen</title>
 <meta name="claude:search" content="A colourful daily cooking guide for a 30-day calorie-controlled Ramadan meal plan, shown in English, Hindi, Tagalog or Arabic (right to left). Each day you tick the dishes you will cook, then their recipes appear scaled to the household, with Ja'fari suhoor, iftar and dinner times for Muscat, a step-by-step cooking mode with timers, a shopping list built from your choices, and buttons that send the shopping list or the day's menu straight to WhatsApp. It looks like a printed Ramadan tent fabric: crimson with saffron and turquoise stars.">
 <meta name="robots" content="noindex, nofollow">
@@ -93,7 +104,7 @@ svg.ico{width:42px;height:42px;flex:none}
 <symbol id="u-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.5l-4.6 1.5 1.6-4.4a8.5 8.5 0 1 1 15.4-4.6z"/><path d="M8.5 10.3h7M8.5 13.5h4.5"/></symbol>
 <symbol id="u-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></symbol><symbol id="u-crescent" viewBox="0 0 24 24"><path d="M15.5 3.2A9 9 0 1 0 20.8 15 7.2 7.2 0 0 1 15.5 3.2z" fill="currentColor" stroke="none"/></symbol></svg>
 <style>
-.field{position:relative;background:var(--field);color:#fff;padding:max(14px,env(safe-area-inset-top)) 16px 6px}
+.field{position:relative;background:var(--field);color:#fff;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
 .in{max-width:720px;margin:0 auto;position:relative}
 .row1{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:8px;margin:0;font:800 19px/1.1 var(--fd)}
@@ -290,7 +301,7 @@ details.plate li svg{color:var(--mc);margin-top:2px}
 .lb[aria-pressed=true]{border-color:var(--red);background:var(--di-t)}
 .ov.cook{background:var(--bg);align-items:stretch}
 .ov.cook .panel{max-height:none;height:100%;border-radius:0;display:flex;flex-direction:column;animation:none}
-.ov.cook .sh{position:static}
+.ov.cook .sh{position:static;padding-top:max(14px,env(safe-area-inset-top))}
 .prog{display:flex;gap:4px;margin-top:8px}
 .prog i{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.35)}
 .prog i.on{background:#fff}
@@ -305,9 +316,10 @@ details.plate li svg{color:var(--mc);margin-top:2px}
 .cing{margin:0 16px 10px;border-radius:16px;background:var(--mt);padding:2px 14px}
 .cing summary{min-height:46px;display:flex;align-items:center;font-weight:800}
 .cing ul{margin:0 0 10px;padding-inline-start:18px}
-.cbar{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cbar{display:flex;gap:8px;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--line)}
 .cbar .btn{flex:1;min-height:58px;font-size:19px}
 .cbar .spk{flex:0 0 58px;padding:0}
+@media (max-width:359px){.cbar{gap:6px}.cbar .btn{padding:0 8px;gap:4px;font-size:18px}.cbar .spk{flex-basis:50px}}
 .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;gap:6px;width:min(560px,calc(100% - 24px))}
 body.cooking .dock{bottom:calc(98px + env(safe-area-inset-bottom));z-index:60}
 .tmr{display:flex;align-items:center;gap:10px;padding-block:8px;padding-inline:12px 8px;border-radius:16px;background:var(--night);color:#fff}
@@ -319,7 +331,7 @@ body.cooking .dock{bottom:calc(98px + env(safe-area-inset-bottom));z-index:60}
 .toast{position:fixed;left:50%;bottom:calc(152px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:70;background:var(--night);color:#fff;padding:10px 16px;border-radius:14px;font-weight:700;max-width:calc(100% - 32px);text-align:center;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.alert{background:#c8102e}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--tab);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--tab);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
 .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;text-decoration:none;color:var(--mut);font-size:13px;font-weight:700;min-height:58px;text-align:center;line-height:1.15}
 .tabs .ic{width:56px;height:32px;border-radius:999px;display:grid;place-items:center}
 .tabs a[aria-current=page]{color:var(--red)}
