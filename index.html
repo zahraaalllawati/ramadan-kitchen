@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramadan Kitchen</title>
+<meta name="claude:search" content="A colourful daily cooking guide for a 30-day calorie-controlled Ramadan meal plan, shown in English, Hindi, Tagalog or Arabic (right to left). Each day you tick the dishes you will cook, then their recipes appear scaled to the household, with Ja'fari suhoor, iftar and dinner times for Muscat, a step-by-step cooking mode with timers, a shopping list built from your choices, and buttons that send the shopping list or the day's menu straight to WhatsApp. It looks like a printed Ramadan tent fabric: crimson with saffron and turquoise stars.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Baloo+Bhaijaan+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and festive: a cooking companion propped up by the stove through Ramadan
+   IDEA printed Ramadan tent fabric (khayamiya) wrapped around a kitchen day-planner card
+   PICTURE crimson fabric band with a star-and-scallop border and a hanging lantern; under it the day as a timeline with big hanging times
+   COLOUR white ground, crimson #c8102e leads, turquoise #0a7f8a supports, saffron #f5a400 marks what matters; each meal keeps its own colour
+   TYPE Baloo 2 800 for display + Mukta for text (Latin and Devanagari); Arabic swaps in Baloo Bhaijaan 2 + Tajawal
+   LAYOUT phone: crimson band, day strip, then the meals top to bottom; wider screens keep one 720px column */
+:root{--fd:"Baloo 2",Mukta,system-ui,sans-serif;--ft:Mukta,system-ui,sans-serif;--sx:26px;--bg:#fff;--ink:#251a1e;--mut:#6f5f65;--line:#eee2e5;--card:#fff;--field:#c8102e;--red:#c8102e;--teal:#0a7f8a;--saf:#f5a400;--safink:#3a2500;--onmc:#fff;--night:#1d2a5c;
+--su:#2457c5;--su-t:#e8eeff;--su-h:#2457c5;--if:#c26a00;--if-t:#fff0d2;--if-h:#a35200;--di:#c8102e;--di-t:#ffe5ea;--di-h:#c8102e;--sn:#1c8a50;--sn-t:#ddf4e7;--sn-h:#1b7a48;--pk:#0a7f8a;--pk-t:#dcf3f5;--pk-h:#0a7f8a;--br-t:#f4e9df;--tab:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151012;--ink:#f6edef;--mut:#bcaab0;--line:#3a2b30;--card:#1f181b;--field:#8e0c22;--red:#ff6d86;--teal:#43c6d0;--saf:#ffbd3b;--safink:#2a1a00;--onmc:#151012;--night:#1a2350;
+--su:#8eacff;--su-t:#1c2443;--su-h:#2a4aa8;--if:#ffb648;--if-t:#33250f;--if-h:#8f4c00;--di:#ff6d86;--di-t:#3a151c;--di-h:#9c0f28;--sn:#56d494;--sn-t:#143020;--sn-h:#17663d;--pk:#43c6d0;--pk-t:#10292c;--pk-h:#0b6670;--br-t:#2c2119;--tab:#1a1316}}
+:root[data-theme=dark]{--bg:#151012;--ink:#f6edef;--mut:#bcaab0;--line:#3a2b30;--card:#1f181b;--field:#8e0c22;--red:#ff6d86;--teal:#43c6d0;--saf:#ffbd3b;--safink:#2a1a00;--onmc:#151012;--night:#1a2350;
+--su:#8eacff;--su-t:#1c2443;--su-h:#2a4aa8;--if:#ffb648;--if-t:#33250f;--if-h:#8f4c00;--di:#ff6d86;--di-t:#3a151c;--di-h:#9c0f28;--sn:#56d494;--sn-t:#143020;--sn-h:#17663d;--pk:#43c6d0;--pk-t:#10292c;--pk-h:#0b6670;--br-t:#2c2119;--tab:#1a1316}
+:root[lang=ar]{--fd:"Baloo Bhaijaan 2",Tajawal,system-ui,sans-serif;--ft:Tajawal,system-ui,sans-serif}
+:root[dir=rtl]{--sx:-26px}
+[dir=rtl] .fx{transform:scaleX(-1)}
+:root[lang=ar] body{line-height:1.6}
+:root[lang=ar] :is(h1,h2,h3,h4){line-height:1.3}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--ft);overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,h4{font-family:var(--fd);line-height:1.1;margin:0;font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.ico{width:42px;height:42px;flex:none}
+.m-suhoor{--mc:var(--su);--mt:var(--su-t);--mh:var(--su-h)}.m-iftar{--mc:var(--if);--mt:var(--if-t);--mh:var(--if-h)}.m-dinner{--mc:var(--di);--mt:var(--di-t);--mh:var(--di-h)}.m-snack{--mc:var(--sn);--mt:var(--sn-t);--mh:var(--sn-h)}.m-peek{--mc:var(--pk);--mt:var(--pk-t);--mh:var(--pk-h)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="u-l" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+<symbol id="u-r" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+<symbol id="u-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="u-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="u-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
+<symbol id="u-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></symbol>
+<symbol id="u-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="u-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="u-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="u-speak" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="u-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="u-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="u-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="u-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="u-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="u-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+<symbol id="u-lang" viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c0 4 3 7 7 8M10 5c-1 4-4 7-7 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></symbol>
+<symbol id="p-palm" viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8a1.5 1.5 0 0 1 3 0v6c0 4-3 7-7 7h-1c-3 0-5-2-6.5-4L3 14c-.7-1 .5-2.4 1.6-1.6L7 14"/></symbol>
+<symbol id="p-fist" viewBox="0 0 24 24"><path d="M6 9h11a3 3 0 0 1 3 3v3a6 6 0 0 1-6 6h-3a5 5 0 0 1-5-5V9z"/><path d="M6 9V7a2 2 0 0 1 4 0v2M10 9V6.5a2 2 0 0 1 4 0V9M14 9V7a2 2 0 0 1 4 0v2.5M8 14h5"/></symbol>
+<symbol id="p-cup" viewBox="0 0 24 24"><path d="M4 6h13v10a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 9h2a2 2 0 0 1 0 4h-2M7 10h3M7 13h2M7 16h3"/></symbol>
+<symbol id="p-spoon" viewBox="0 0 24 24"><ellipse cx="8" cy="7" rx="4" ry="5" transform="rotate(-45 8 7)"/><path d="M11 10l9 9"/></symbol>
+<symbol id="p-piece" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="p-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></symbol>
+<symbol id="p-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-1 1-1.5 1-3M12 7c0-1 1-1.5 1-3"/></symbol>
+<symbol id="p-jar" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="4" rx="1"/><path d="M6 8h12v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM6 13h12"/></symbol>
+<symbol id="n-suhoor" viewBox="0 0 24 24"><path d="M15 3.5a8.5 8.5 0 1 0 5.6 13.9A7 7 0 0 1 15 3.5z" fill="#4c6bb8"/><path d="M19 3.6l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#efa52f"/></symbol>
+<symbol id="n-iftar" viewBox="0 0 24 24"><path d="M5 15a7 7 0 0 1 14 0z" fill="#efa52f"/><path d="M2 15h20M5 18.5h14M8 21.6h8" stroke="#c23a50" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3v3M4.5 7l2 2M19.5 7l-2 2" stroke="#efa52f" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="n-dinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="#c23a50" stroke-width="2"/><circle cx="12" cy="12" r="3.4" fill="#c23a50" opacity=".3"/><path d="M2.4 3.5v16M1.2 3.5v3.2a1.2 1.2 0 0 0 2.4 0V3.5M21.6 3.5c-1.4 1-2 3-2 6h2v10" stroke="#c23a50" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
+
+<symbol id="n-snack" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="#2c7a57"/></symbol>
+<symbol id="f-chicken" viewBox="0 0 48 48"><ellipse cx="24" cy="43.5" rx="15" ry="2.6" opacity=".13"/><path d="M10 36.5 18 28.5" stroke="#efe6d6" stroke-width="5" stroke-linecap="round"/><circle cx="8.2" cy="35" r="3.2" fill="#efe6d6"/><circle cx="11.2" cy="38.8" r="3.2" fill="#efe6d6"/><path d="M33 7c6.6 1.2 10.4 7.8 8.5 14.6-1.8 6.6-8.4 11-14.6 9.8-3.4-.6-6.1-2.6-7.7-5.3-2-3.3-1.9-7.6.3-11.3C21.6 9.1 27 6 33 7z" fill="#c8733a"/><path d="M33 7c-6-1-11.4 2.1-13.5 7.8 3.8-3.6 9-5 13.6-3.5 4 1.3 6.6 4.6 7.6 8.4.9-6-2.3-11.6-7.7-12.7z" fill="#eaa868"/></symbol>
+<symbol id="f-meat" viewBox="0 0 48 48"><ellipse cx="24" cy="43.5" rx="16" ry="2.6" opacity=".13"/><path d="M5 39 43 9" stroke="#b89a72" stroke-width="2.4" stroke-linecap="round"/><g fill="#8a4a2b"><rect x="8" y="26.5" width="13" height="10" rx="5" transform="rotate(-38 14.5 31.5)"/><rect x="17.5" y="19" width="13" height="10" rx="5" transform="rotate(-38 24 24)"/><rect x="27" y="11.5" width="13" height="10" rx="5" transform="rotate(-38 33.5 16.5)"/></g><g fill="#c27848"><circle cx="13" cy="30" r="1.6"/><circle cx="22.5" cy="22.5" r="1.6"/><circle cx="32" cy="15" r="1.6"/></g></symbol>
+<symbol id="f-fish" viewBox="0 0 48 48"><ellipse cx="24" cy="42.5" rx="16" ry="2.6" opacity=".13"/><path d="M5 24c5-8 13-11 21-11 6 0 10 4 13 8l5-5v16l-5-5c-3 4-7 8-13 8-8 0-16-3-21-11z" fill="#4f8fb0"/><path d="M5 24c5-8 13-11 21-11 6 0 10 4 13 8-6-3-12-4-18-3-6 1-11 3-16 6z" fill="#8cc3da"/><circle cx="13" cy="22" r="1.8" fill="#10232e"/></symbol>
+<symbol id="f-shrimp" viewBox="0 0 48 48"><ellipse cx="24" cy="43" rx="14" ry="2.6" opacity=".13"/><path d="M14 12c10-4 22 2 23 13 .6 7-4 12-10 12" fill="none" stroke="#ef8d5b" stroke-width="9" stroke-linecap="round"/><path d="M27 37l-6 4m6-4-3 6" stroke="#ef8d5b" stroke-width="3" stroke-linecap="round"/><path d="M18 12.5c8-2 16 2 17.5 9" fill="none" stroke="#ffc6a3" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="12" r="1.6" fill="#3a1a10"/></symbol>
+<symbol id="f-egg" viewBox="0 0 48 48"><ellipse cx="24" cy="42.5" rx="16" ry="2.6" opacity=".13"/><path d="M10 22c0-8 7-13 14-12 4 .5 6 3 10 3 5 0 9 4 8 10-1 7-7 9-11 12-5 3-10 4-15 1-4-3-6-8-6-14z" fill="#fffaf0" stroke="#e3d8c4"/><circle cx="25" cy="24" r="7" fill="#f6b32b"/><circle cx="22.8" cy="21.8" r="2.2" fill="#ffdb7d"/></symbol>
+<symbol id="f-rice" viewBox="0 0 48 48"><ellipse cx="24" cy="43.5" rx="15" ry="2.6" opacity=".13"/><path d="M9 22c0-7 7-12 15-12s15 5 15 12z" fill="#fbf7ee" stroke="#e3d8c4"/><g fill="#d9ceb9"><ellipse cx="17" cy="17" rx="1.6" ry=".9"/><ellipse cx="24" cy="14" rx="1.6" ry=".9"/><ellipse cx="30" cy="18" rx="1.6" ry=".9"/><ellipse cx="21" cy="20" rx="1.6" ry=".9"/></g><path d="M6 22h36c0 9-7 17-18 17S6 31 6 22z" fill="#2f7d72"/><path d="M6 22h36c-.4 3-1.6 5.6-3.4 7.8H9.4C7.6 27.6 6.4 25 6 22z" fill="#4aa293"/></symbol>
+<symbol id="f-soup" viewBox="0 0 48 48"><ellipse cx="24" cy="43.5" rx="15" ry="2.6" opacity=".13"/><path d="M17 5c-2 3 2 4 0 7m7-7c-2 3 2 4 0 7m7-7c-2 3 2 4 0 7" fill="none" stroke="#b9a68c" stroke-width="2" stroke-linecap="round"/><path d="M5 21h38c0 10-8 18-19 18S5 31 5 21z" fill="#c4543b"/><ellipse cx="24" cy="21" rx="19" ry="4" fill="#f0973f"/><ellipse cx="18" cy="20.4" rx="3.2" ry="1" fill="#ffc47a"/></symbol>
+<symbol id="f-salad" viewBox="0 0 48 48"><ellipse cx="24" cy="43.5" rx="15" ry="2.6" opacity=".13"/><path d="M10 21c-1-6 4-9 7-7 1-5 8-6 10-2 3-3 9-1 9 4 4 0 5 4 3 6z" fill="#4f9a4a"/><circle cx="20" cy="16" r="3.4" fill="#d9443c"/><circle cx="31" cy="17" r="2.6" fill="#f0b23c"/><path d="M14 14c2 2 3 4 3 7M27 12c0 3 1 6 0 9" stroke="#2f6e2e" stroke-width="1.4" fill="none"/><path d="M6 22h36c0 9-7 17-18 17S6 31 6 22z" fill="#e6dccb"/><path d="M6 22h36c-.4 3-1.6 5.6-3.4 7.8H9.4C7.6 27.6 6.4 25 6 22z" fill="#fff8ec"/></symbol>
+<symbol id="f-jar" viewBox="0 0 48 48"><ellipse cx="24" cy="44.5" rx="12" ry="2.4" opacity=".13"/><rect x="14" y="5" width="20" height="6" rx="2" fill="#c98b3a"/><path d="M13 12h22v26a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5z" fill="#eef4f4" stroke="#c4d4d4"/><path d="M13 30h22v8a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5z" fill="#d9b98a"/><path d="M13 23h22v7H13z" fill="#f3e6cf"/><circle cx="19" cy="20" r="2.4" fill="#d24a4a"/><circle cx="26" cy="19" r="2.4" fill="#6b4ab0"/><circle cx="30.5" cy="21" r="2" fill="#d24a4a"/><path d="M16.5 14v22" stroke="#fff" stroke-width="2" opacity=".7" stroke-linecap="round"/></symbol>
+<symbol id="f-bread" viewBox="0 0 48 48"><ellipse cx="24" cy="43.5" rx="15" ry="2.6" opacity=".13"/><path d="M12 39V20c-4-1-5-5-4-8 2-5 9-7 16-7s14 2 16 7c1 3 0 7-4 8v19z" fill="#b5702d"/><path d="M15 37V18.5c-3-1-3.6-3.6-2.8-5.6C13.6 9.6 18.8 8 24 8s10.4 1.6 11.8 4.9c.8 2-.2 4.6-2.8 5.6V37z" fill="#f1cf8f"/><path d="M18 14c3-2 9-2 12 0" stroke="#fff3d6" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="f-glass" viewBox="0 0 48 48"><ellipse cx="24" cy="44.5" rx="11" ry="2.4" opacity=".13"/><path d="M29 3l-3 14" stroke="#2c7a57" stroke-width="2.4" stroke-linecap="round"/><path d="M13 12h22l-3 29a3 3 0 0 1-3 2.6H19a3 3 0 0 1-3-2.6z" fill="#eef4f4" stroke="#c4d4d4"/><path d="M14.2 19h19.6l-2.3 22a3 3 0 0 1-3 2.6h-8.9a3 3 0 0 1-3-2.6z" fill="#e8637e"/><path d="M14.2 19h19.6l-.3 3.2c-6 1.8-13 1.8-19 0z" fill="#f7a2b6"/><circle cx="34" cy="12" r="4" fill="#f2b33d"/></symbol>
+<symbol id="f-veg" viewBox="0 0 48 48"><ellipse cx="24" cy="43.5" rx="15" ry="2.6" opacity=".13"/><path d="M33 14c6 4 6 13 0 20-6 7-16 9-21 4s-2-14 5-19c5-4 11-7 16-5z" fill="#5b2f7a"/><path d="M15 33c-1-6 3-12 9-15 2-1 4-1.6 6-1.6-6 2.6-11 8-11.6 15.6z" fill="#8f60b3"/><path d="M30 13c2-4 6-6 9-6l1 3c-3 0-5 2-6 5z" fill="#3f8a3a"/><path d="M28 14c3 1 6 1 9 4-3 1-7 0-9-4z" fill="#56a64e"/></symbol>
+<symbol id="f-pasta" viewBox="0 0 48 48"><ellipse cx="24" cy="43" rx="17" ry="2.6" opacity=".13"/><ellipse cx="24" cy="30" rx="19" ry="9" fill="#e6dccb"/><ellipse cx="24" cy="28" rx="19" ry="8" fill="#fff8ec"/><path d="M12 27c3-6 9-8 13-5s1 7-3 6-4-6 1-8c6-2 12 1 13 5" fill="none" stroke="#f0bd47" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="25" r="2.6" fill="#d9443c"/><circle cx="17" cy="30" r="2" fill="#4f9a4a"/></symbol>
+<symbol id="f-wrap" viewBox="0 0 48 48"><ellipse cx="24" cy="43" rx="16" ry="2.6" opacity=".13"/><rect x="5" y="20" width="36" height="14" rx="7" transform="rotate(-20 23 27)" fill="#e2ac60"/><rect x="5" y="20" width="36" height="5" rx="2.5" transform="rotate(-20 23 27)" fill="#f3d39b"/><ellipse cx="38" cy="20.5" rx="5" ry="6.6" transform="rotate(-20 38 20.5)" fill="#f3d39b"/><circle cx="37.4" cy="20" r="2.6" fill="#4f9a4a"/><circle cx="39" cy="22.2" r="1.6" fill="#d9443c"/></symbol>
+<symbol id="f-cereal" viewBox="0 0 48 48"><ellipse cx="24" cy="43.5" rx="15" ry="2.6" opacity=".13"/><g fill="#d8a248"><ellipse cx="15" cy="19" rx="3.4" ry="2" transform="rotate(-20 15 19)"/><ellipse cx="22" cy="16" rx="3.4" ry="2" transform="rotate(15 22 16)"/><ellipse cx="29" cy="18" rx="3.4" ry="2"/><ellipse cx="34" cy="20" rx="3" ry="1.8" transform="rotate(30 34 20)"/></g><circle cx="19" cy="20" r="2.4" fill="#3d4fa3"/><circle cx="26" cy="20" r="2.4" fill="#d24a4a"/><path d="M6 22h36c0 9-7 17-18 17S6 31 6 22z" fill="#2f6fa8"/><path d="M6 22h36c-.4 3-1.6 5.6-3.4 7.8H9.4C7.6 27.6 6.4 25 6 22z" fill="#4a8ccb"/></symbol>
+<symbol id="f-dates" viewBox="0 0 48 48"><ellipse cx="24" cy="40.5" rx="19" ry="5" opacity=".1"/><ellipse cx="24" cy="34" rx="20" ry="7" fill="#e6dccb"/><ellipse cx="24" cy="33" rx="16" ry="5" fill="#fff8ec"/><ellipse cx="18" cy="28" rx="7" ry="4.6" transform="rotate(-18 18 28)" fill="#6b3018"/><ellipse cx="29" cy="27" rx="7" ry="4.6" transform="rotate(12 29 27)" fill="#7d3a1c"/><path d="M14 26.5c2-1.6 5-2.2 7.5-1.6M25 24.6c2.6-.6 5.4 0 7.4 1.6" stroke="#b0653d" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M36 8v6M33 11h6" stroke="#efa52f" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="f-snack" viewBox="0 0 48 48"><ellipse cx="24" cy="43.5" rx="15" ry="2.6" opacity=".13"/><g fill="#b87a44"><ellipse cx="16" cy="19" rx="4" ry="2.6" transform="rotate(-25 16 19)"/><ellipse cx="24" cy="16" rx="4" ry="2.6" transform="rotate(10 24 16)"/><ellipse cx="31" cy="19" rx="4" ry="2.6" transform="rotate(35 31 19)"/></g><path d="M6 22h36c0 9-7 17-18 17S6 31 6 22z" fill="#c2563f"/><path d="M6 22h36c-.4 3-1.6 5.6-3.4 7.8H9.4C7.6 27.6 6.4 25 6 22z" fill="#de7a5c"/></symbol>
+<symbol id="u-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.5l-4.6 1.5 1.6-4.4a8.5 8.5 0 1 1 15.4-4.6z"/><path d="M8.5 10.3h7M8.5 13.5h4.5"/></symbol>
+<symbol id="u-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></symbol><symbol id="u-crescent" viewBox="0 0 24 24"><path d="M15.5 3.2A9 9 0 1 0 20.8 15 7.2 7.2 0 0 1 15.5 3.2z" fill="currentColor" stroke="none"/></symbol></svg>
+<style>
+.field{position:relative;background:var(--field);color:#fff;padding:max(14px,env(safe-area-inset-top)) 16px 6px}
+.in{max-width:720px;margin:0 auto;position:relative}
+.row1{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;margin:0;font:800 19px/1.1 var(--fd)}
+.brand svg{width:22px;height:22px;color:var(--saf)}
+.lng{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;font-weight:700}
+#hrow{padding-block:12px 6px;padding-inline:0 62px;min-height:100px}
+.dno{font-size:50px;letter-spacing:-.02em;line-height:1}
+.dno small{font-size:20px;opacity:.75;margin-inline-start:4px;font-weight:700}
+.ddate{margin:4px 0 0;font-size:17px}
+.ttag{display:inline-block;margin-inline-start:6px;padding:0 10px;border-radius:999px;background:var(--saf);color:var(--safink);font-weight:700;font-size:14px}
+.gotoday{margin-top:8px;min-height:38px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#a00d25;font-weight:700}
+.vtitle{font-size:42px;letter-spacing:-.02em;line-height:1.05;padding-top:8px}
+.lan{position:absolute;inset-inline-end:4px;top:52px;width:34px;height:78px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+.lan .lt{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.75}}
+.fab{display:block;width:100%;height:34px}
+.fab .bg{fill:var(--field)}
+.strip{position:relative;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 16px 12px;scrollbar-width:none;max-width:752px;margin:0 auto}
+.strip::-webkit-scrollbar{display:none}
+.dc{flex:none;scroll-snap-align:center;width:52px;height:66px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:0}
+.dc small{font-size:13px;color:var(--mut);line-height:1.2}
+.dc b{font:800 23px/1 var(--fd)}
+.dc i{position:absolute;bottom:6px;width:7px;height:7px;border-radius:50%}
+.dc.pl i{background:var(--teal)}
+.dc.dn{background:var(--sn-t);border-color:var(--sn)}
+.dc.dn i{background:var(--sn)}
+.dc.tdy{border:2.5px solid var(--saf)}
+.dc.sel{background:var(--field);border-color:var(--field);color:#fff}
+.dc.sel small{color:#fff}
+.dc.sel i{background:#fff}
+</style>
+<header id="top">
+  <div class="field"><div class="in">
+    <div class="row1">
+      <p class="brand"><svg aria-hidden="true"><use href="#u-crescent"/></svg><span id="brand">Ramadan Kitchen</span></p>
+      <button class="lng" data-act="lang" aria-label="Language / भाषा / Wika / اللغة"><svg class="i"><use href="#u-lang"/></svg><span id="lngTxt">English</span></button>
+    </div>
+    <div id="hrow"><h1 class="dno">Day 1</h1></div>
+    <svg class="lan" viewBox="0 0 34 78" aria-hidden="true"><path d="M17 0v14" stroke="#f3cf86" stroke-width="1.3"/><circle cx="17" cy="15.5" r="2.2" fill="none" stroke="#f3cf86" stroke-width="1.4"/><path d="M8 27c0-5 4-9.5 9-9.5s9 4.5 9 9.5z" fill="#f5a400"/><rect x="6.5" y="27" width="21" height="3.2" rx="1.4" fill="#d48a00"/><path d="M7.5 30.2h19l-2.4 24.6H9.9z" fill="#5e2a10"/><path class="lt" d="M10.3 32.4h13.4l-2 20.2h-9.4z" fill="#ffd36b"/><path d="M17 32.4v20.2M13.4 32.4l.6 20.2M20.6 32.4l-.6 20.2" stroke="#5e2a10" stroke-width="1"/><rect x="8.5" y="54.8" width="17" height="3.2" rx="1.4" fill="#d48a00"/><path d="M11.5 58h11l-3 6h-5z" fill="#f5a400"/><path d="M17 64v5" stroke="#f3cf86" stroke-width="1.3"/><path d="M17 68.5c-1.8 2.6-1.8 6.4 0 9 1.8-2.6 1.8-6.4 0-9z" fill="#0fa3b1"/></svg>
+  </div></div>
+  <svg class="fab" aria-hidden="true"><defs><pattern id="fabp" width="44" height="34" patternUnits="userSpaceOnUse"><rect class="bg" width="44" height="24"/><circle class="bg" cx="22" cy="23" r="10"/><path d="M2 4h40" stroke="#f5a400" stroke-width="2" stroke-dasharray="3 5"/><g transform="translate(22 14)"><rect x="-6" y="-6" width="12" height="12" fill="#f5a400"/><rect x="-6" y="-6" width="12" height="12" fill="#f5a400" transform="rotate(45)"/><circle r="3.4" fill="#0fa3b1"/></g><path d="M0 10l4 4-4 4zM44 10l-4 4 4 4z" fill="#fff"/><circle cx="22" cy="28" r="2.4" fill="#fff"/><circle cx="7" cy="20" r="1.6" fill="#33c27e"/><circle cx="37" cy="20" r="1.6" fill="#33c27e"/></pattern></defs><rect width="100%" height="34" fill="url(#fabp)"/></svg>
+  <nav class="strip" id="strip" aria-label="Choose a day"></nav>
+</header>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:4px 16px 24px}
+.loading{padding:40px 0;text-align:center;color:var(--mut)}
+.intro{margin:4px 0 18px}
+.intro h2{font-size:30px;letter-spacing:-.01em;text-wrap:balance}
+.intro p{margin:6px 0 0;color:var(--mut)}
+.qa{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
+.pill svg.i{width:18px;height:18px}
+.pill.alt{border-color:var(--saf);background:var(--saf);color:var(--safink)}
+.ph1{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kcal{margin:10px 0 8px;color:var(--mut);font-size:15px}
+.kcal b{font:800 28px/1 var(--fd);color:var(--ink);margin-inline-end:4px}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:3px}
+.bar i{background:var(--mc)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:8px 0 0;padding:0;font-size:14px;color:var(--mut)}
+.legend li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mc);margin-inline-end:6px}
+.tline{list-style:none;margin:0;padding:0}
+.ml{position:relative;padding:0 0 24px;padding-inline-start:34px}
+.ml::before{content:"";position:absolute;inset-inline-start:9px;top:28px;bottom:4px;width:4px;border-radius:4px;background:var(--mt)}
+.ml:last-child::before{display:none}
+.dot{position:absolute;inset-inline-start:0;top:6px;width:22px;height:22px;border-radius:50%;background:var(--mc);box-shadow:0 0 0 4px var(--bg)}
+.mh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.tm{font:800 32px/1 var(--fd);color:var(--mc);letter-spacing:-.01em;white-space:nowrap}
+.tm small{font:700 15px/1 var(--ft);margin:0 4px}
+.tm svg.i{width:28px;height:28px;vertical-align:-4px}
+.mh h3{font-size:23px}
+.kc{margin-inline-start:auto;align-self:center;font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--mt);white-space:nowrap}
+.mw{margin:4px 0 12px;color:var(--mut);font-size:15px;line-height:1.4}
+.pw{display:flex;gap:8px;margin-bottom:10px}
+.pc,.dopen{flex:1;display:flex;align-items:center;gap:12px;text-align:start}
+.pc{padding-block:9px;padding-inline:9px 12px;border-radius:20px;border:2px solid var(--line);background:var(--card);transition:background .15s,border-color .15s}
+.pi{width:58px;height:58px;border-radius:50%;background:var(--mt);display:grid;place-items:center;flex:none}
+.pi .ico{width:44px;height:44px}
+.pn{flex:1;display:flex;flex-direction:column;gap:2px}
+.pn b{font-weight:700;font-size:17px;line-height:1.25}
+.pn small{font-size:14px;color:var(--mut);line-height:1.3}
+.pk{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:transparent}
+.pk svg.i{width:18px;height:18px;stroke-width:3}
+.pc[aria-pressed=true]{border-color:var(--mc);background:var(--mt)}
+.pc[aria-pressed=true] .pi{background:var(--card)}
+.pc[aria-pressed=true] .pk{background:var(--mc);border-color:var(--mc);color:var(--onmc)}
+.pc[aria-pressed=true] .pk svg{animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.see{flex:none;min-width:58px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--mc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700;padding:4px}
+.cta{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;padding:18px 0 6px;margin-top:4px;background:linear-gradient(rgba(255,255,255,0),var(--bg) 45%);display:flex;justify-content:center}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:440px;min-height:58px;border:0;border-radius:18px;background:var(--field);color:#fff;font:800 21px/1 var(--fd)}
+.go b{min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--saf);color:var(--safink);display:grid;place-items:center;font-size:19px}
+.go:disabled{background:var(--line);color:var(--mut)}
+.go:disabled b{background:var(--card);color:var(--mut)}
+.dcard{border:2px solid var(--line);border-radius:20px;background:var(--card);margin-bottom:10px}
+.dtop{display:flex;align-items:center;gap:8px;padding-block:8px;padding-inline:9px 8px}
+.dopen{border:0;background:none;padding:0;border-radius:16px}
+.chev{color:var(--mc);display:grid;place-items:center}
+.dn{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--mut)}
+.dn svg.i{stroke-width:3}
+.dn[aria-pressed=true]{background:var(--sn);border-color:var(--sn);color:var(--onmc)}
+.dcard.isdone{border-color:var(--sn);background:var(--sn-t)}
+.dcard .ing{padding:0 12px 8px}
+.ing{list-style:none;margin:0;padding:0}
+.ing li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.ing li:last-child{border-bottom:0}
+.ing li.sub{font:800 18px/1.2 var(--fd);color:var(--mc);border-bottom:0;padding-top:14px}
+.tk{position:relative;flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;color:transparent;padding:0;margin-top:1px}
+.tk::after{content:"";position:absolute;inset:-8px}
+.tk svg.i{width:16px;height:16px;stroke-width:3}
+.tk[aria-pressed=true]{background:var(--mc,var(--teal));border-color:var(--mc,var(--teal));color:var(--onmc)}
+li.got>span{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px}
+.lnk{border:0;background:none;color:var(--teal);font-weight:700;padding:6px 2px;text-decoration:underline;text-underline-offset:3px;min-height:0}
+.tip{display:flex;gap:10px;align-items:flex-start;margin:2px 0 10px;padding:10px 12px;border-radius:16px;background:var(--mt);font-size:15px;line-height:1.4}
+.tip svg{color:var(--mc);margin-top:1px}
+details.plate{margin:0 0 6px;border-radius:16px;border:2px dashed var(--mt);padding:2px 12px}
+details.plate summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--mc);cursor:pointer}
+details.plate ul{list-style:none;margin:0 0 4px;padding:0}
+details.plate li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:16px}
+details.plate li svg{color:var(--mc);margin-top:2px}
+.tnote{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--mut);margin:0 0 20px}
+.tnote svg{flex:none;width:18px;height:18px;margin-top:2px}
+.task{display:block;border-radius:22px;padding:16px;margin:0 0 20px;background:var(--if-t)}
+.task h3{display:flex;align-items:center;gap:8px;font-size:22px}
+.task .lead{margin:6px 0 4px;font-weight:700;line-height:1.35}
+.task ul{list-style:none;margin:6px 0 0;padding:0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid rgba(120,60,0,.12)}
+.task.ton{background:var(--night);color:#fff}
+.task.ton .tk{border-color:rgba(255,255,255,.55);background:transparent}
+.task.ton .tk[aria-pressed=true]{background:var(--saf);border-color:var(--saf);color:var(--safink)}
+.task.ton li{border-top-color:rgba(255,255,255,.16)}
+.task.ton li.got>span{color:rgba(255,255,255,.6)}
+.task .pill{margin-top:10px}
+.tchip{display:inline-flex;align-items:center;gap:4px;margin:0 0 2px;margin-inline-end:6px;padding:1px 9px;border-radius:999px;background:var(--saf);color:var(--safink);font-size:14px;font-weight:700;white-space:nowrap}
+.tchip svg.i{width:14px;height:14px}
+.water{border-radius:22px;padding:16px;background:var(--pk-t);margin-bottom:12px}
+.water h3{font-size:22px;margin-bottom:8px}
+.water ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.water li{display:flex;gap:10px;align-items:center;line-height:1.35}
+.water li svg{width:18px;height:24px;flex:none}
+.note{border-radius:22px;padding:16px;background:var(--if-t);margin:0 0 20px}
+.note h2{font-size:25px}
+.note p{margin:6px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--field);border-color:var(--field);color:#fff}
+.btn:disabled{opacity:.45}
+.btn.wa{background:var(--sn);border-color:var(--sn);color:var(--onmc);line-height:1.2;text-align:center;padding-block:8px}
+.wide{width:100%;margin-top:14px}
+.parts{display:grid;gap:8px;margin-top:8px}
+</style>
+<main id="view"><p class="loading" id="loading">Loading recipes…</p></main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:40;background:rgba(25,8,14,.55);display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:720px;max-height:94vh;max-height:94dvh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;overscroll-behavior:contain;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+.sh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--mh);color:#fff}
+.sh .x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center}
+.shi{flex:none;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--pk-h)}
+.shi .ico{width:42px;height:42px}
+.shi svg.i{width:28px;height:28px}
+.sh h2{font-size:23px;line-height:1.15}
+.sh p{margin:2px 0 0;font-size:15px;opacity:.92}
+.pb{padding:16px 16px 30px}
+.pb h4{font-size:21px;margin:20px 0 6px;color:var(--mc)}
+.pplbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:16px;background:var(--mt);margin:0 0 10px;font-weight:700}
+.stp{display:flex;align-items:center;gap:6px;flex:none}
+.stp button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center}
+.stp output{min-width:2.2em;text-align:center;font:800 23px/1 var(--fd)}
+.mult{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid var(--mt);font-size:15px;line-height:1.35}
+.mult b{font:800 26px/1 var(--fd);color:var(--mc);white-space:nowrap}
+.cta2{width:100%;margin:16px 0 4px;min-height:54px;font-size:18px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:9px 0 11px;padding-inline-start:44px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:8px;width:32px;height:32px;border-radius:50%;background:var(--mc);color:var(--onmc);display:grid;place-items:center;font:800 17px/1 var(--fd)}
+.steps li span{display:block}
+.tch{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--mc);background:var(--mt);color:var(--ink);font-weight:700}
+.pg{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px;margin:16px 0 0}
+.lo{font-weight:700;margin:0 0 12px}
+.src{margin:0 0 12px;padding:12px;border-radius:16px;background:var(--mt)}
+.src .by{margin:0 0 8px;font-weight:700}
+.src .btn{width:100%}
+.src .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.src .links .btn{width:auto;flex:1 1 auto;min-height:44px;font-size:15px}
+.src .links b{color:var(--teal)}
+.src .by+.links{margin-top:0}
+.src small{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--mut)}
+.langs{display:grid;gap:10px}
+.lb{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:0 18px;border-radius:18px;border:2px solid var(--line);background:var(--card)}
+.lb b{font:800 24px/1 var(--fd)}
+.lb small{color:var(--mut);font-size:15px}
+.lb[aria-pressed=true]{border-color:var(--red);background:var(--di-t)}
+.ov.cook{background:var(--bg);align-items:stretch}
+.ov.cook .panel{max-height:none;height:100%;border-radius:0;display:flex;flex-direction:column;animation:none}
+.ov.cook .sh{position:static}
+.prog{display:flex;gap:4px;margin-top:8px}
+.prog i{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.35)}
+.prog i.on{background:#fff}
+.stage{flex:1;padding:22px 18px;display:flex;align-items:center;overflow:auto}
+.step{width:100%;animation:sin .25s ease-out}
+.step.back{animation-name:sinb}
+@keyframes sin{from{transform:translateX(var(--sx));opacity:0}to{transform:none;opacity:1}}
+@keyframes sinb{from{transform:translateX(calc(var(--sx) * -1));opacity:0}to{transform:none;opacity:1}}
+.sn{font-weight:800;color:var(--mc);margin:0 0 8px;font-size:18px}
+.se{font:600 27px/1.38 var(--ft);margin:0}
+.tbig{margin-top:20px;min-height:54px;padding:0 18px;border-radius:16px;border:2px solid var(--mc);background:var(--mt);font-weight:800;font-size:18px;display:inline-flex;gap:8px;align-items:center}
+.cing{margin:0 16px 10px;border-radius:16px;background:var(--mt);padding:2px 14px}
+.cing summary{min-height:46px;display:flex;align-items:center;font-weight:800}
+.cing ul{margin:0 0 10px;padding-inline-start:18px}
+.cbar{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cbar .btn{flex:1;min-height:58px;font-size:19px}
+.cbar .spk{flex:0 0 58px;padding:0}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;gap:6px;width:min(560px,calc(100% - 24px))}
+body.cooking .dock{bottom:calc(98px + env(safe-area-inset-bottom));z-index:60}
+.tmr{display:flex;align-items:center;gap:10px;padding-block:8px;padding-inline:12px 8px;border-radius:16px;background:var(--night);color:#fff}
+.tmr .tl2{flex:1;font-size:14px;line-height:1.25}
+.tmr b{font:800 23px/1 var(--fd);color:#ffcf5a}
+.tmr button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center}
+.tmr.ring{background:#c8102e;animation:shake .45s ease-in-out infinite alternate}
+@keyframes shake{to{transform:translateX(3px)}}
+.toast{position:fixed;left:50%;bottom:calc(152px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:70;background:var(--night);color:#fff;padding:10px 16px;border-radius:14px;font-weight:700;max-width:calc(100% - 32px);text-align:center;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.alert{background:#c8102e}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--tab);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;text-decoration:none;color:var(--mut);font-size:13px;font-weight:700;min-height:58px;text-align:center;line-height:1.15}
+.tabs .ic{width:56px;height:32px;border-radius:999px;display:grid;place-items:center}
+.tabs a[aria-current=page]{color:var(--red)}
+.tabs a[aria-current=page] .ic{background:var(--di-t)}
+.cf{position:fixed;width:9px;height:12px;z-index:80;pointer-events:none;animation:cf 1s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+.wk{grid-column:1/-1;font:800 21px/1 var(--fd);margin:14px 0 2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:18px;border:2px solid var(--line);background:var(--card);text-align:start;min-height:156px}
+.tile .tn{font:800 28px/1 var(--fd)}
+.tile small{font-size:13px;color:var(--mut)}
+.tile .ico{width:46px;height:46px;margin:4px 0}
+.tile .td{font-size:14px;line-height:1.25;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .st{margin-top:auto;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px}
+.tile.pl .st{background:var(--pk-t);color:var(--teal)}
+.tile.all{background:var(--sn-t);border-color:var(--sn)}
+.tile.all .st{background:var(--sn);color:var(--onmc)}
+.tile.today{border-color:var(--saf);border-width:3px}
+.tile.sel{outline:3px solid var(--field);outline-offset:-1px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips .pill{flex:none}
+.chips .pill[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+.shopc{border-radius:20px;padding:14px;background:var(--pk-t);margin:4px 0 18px}
+.shopc p{margin:0 0 8px;font-size:15px;line-height:1.4}
+.aisle{margin:0 0 20px}
+.aisle h3{display:flex;align-items:center;gap:10px;font-size:21px;margin:0 0 4px}
+.ai{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--at);flex:none}
+.ai .ico{width:32px;height:32px}
+.a-m{--at:var(--di-t)}.a-v{--at:var(--sn-t)}.a-f{--at:var(--if-t)}.a-d{--at:var(--su-t)}.a-g{--at:var(--br-t)}.a-b{--at:var(--br-t)}.a-n{--at:var(--br-t)}.a-p{--at:var(--pk-t)}.a-x{--at:var(--di-t)}.a-s{--at:var(--if-t)}
+.si{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.si .nm{flex:1;line-height:1.3}
+.si .amt{font-weight:700;text-align:end;max-width:52%;line-height:1.3}
+.si.got .nm,.si.got .amt{color:var(--mut);text-decoration:line-through}
+.pantry{font-size:14px;color:var(--mut);margin:6px 0 0}
+.h2s{font-size:23px;margin:24px 0 8px}
+.set{border-radius:20px;border:1.5px solid var(--line);padding:4px 14px;margin:0 0 10px}
+.set .r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.set .r:last-child{border-bottom:0}
+.set .r>span,.set .r>label{line-height:1.3}
+.hint{font-size:14px;color:var(--mut);margin:8px 0}
+input[type=tel]{font:inherit;font-size:17px;min-height:44px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:11.5em;max-width:58%}
+select,input[type=date]{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);max-width:58%}
+.credit{font-size:14px;color:var(--mut);margin:14px 0 0}
+</style>
+<div class="ov" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheetPanel"></div></div>
+<div class="ov cook" id="cook" hidden><div class="panel" role="dialog" aria-modal="true" aria-label="Cooking steps" id="cookPanel"></div></div>
+<div class="dock" id="dock" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="tabs" aria-label="Sections">
+  <a href="#today" id="t-today"><span class="ic"><svg class="i"><use href="#u-moon"/></svg></span><span class="tl1">Today</span></a>
+  <a href="#days" id="t-days"><span class="ic"><svg class="i"><use href="#u-cal"/></svg></span><span class="tl1">30 days</span></a>
+  <a href="#shop" id="t-shop"><span class="ic"><svg class="i"><use href="#u-cart"/></svg></span><span class="tl1">Shopping</span></a>
+  <a href="#setup" id="t-setup"><span class="ic"><svg class="i"><use href="#u-gear"/></svg></span><span class="tl1">Settings</span></a>
+</nav>
+
+<script>
+{
+const KEY = 'ramadan-kitchen-v1';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const readStore = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+const saved = readStore();
+const DEF = { lng: 'en', start: '2027-02-08', ppl: { d: 10, s: 10, p: 1 }, pt: { city: 'muscat', lead: 60, din: 30, fa: 0, ma: 0 }, wa: '', wl: '', pick: {}, done: {}, tick: {}, shop: {}, timers: [] };
+const S = Object.assign({}, DEF, saved, { ppl: Object.assign({}, DEF.ppl, saved.ppl || {}), pt: Object.assign({}, DEF.pt, saved.pt || {}), pick: Object.assign({}, saved.pick || {}) });
+const LANGS = ['en', 'hi', 'tl', 'ar'];
+// earlier versions kept two languages ('langs') or a mode ('lang'); keep the first one
+S.lng = LANGS.includes(saved.lng) ? saved.lng : Array.isArray(saved.langs) && LANGS.includes(saved.langs[0]) ? saved.langs[0] : saved.lang === 'hi' ? 'hi' : 'en';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ lng: S.lng, start: S.start, ppl: S.ppl, pt: S.pt, wa: S.wa, wl: S.wl, pick: S.pick, done: S.done, tick: S.tick, shop: S.shop, timers: S.timers })); } catch (e) {} };
+
+const I = {}, R = {}, DAYS = [], drafts = {};
+let view = 'today', dayN = 1, editDay = null, shopKey = null, sheet = null, CK = null, lastFocus = null, stripDay = 0;
+
+// ---------- one language at a time; every text is [English, Hindi, Tagalog, Arabic]
+const LG = { en: 0, hi: 1, tl: 2, ar: 3 }, LOC = { en: 'en-GB', hi: 'hi-IN', tl: 'fil-PH', ar: 'ar-OM-u-nu-latn' }, LNAME = { en: 'English', hi: 'हिंदी', tl: 'Tagalog', ar: 'العربية' };
+const L = t => (t && (t[LG[S.lng]] || t[0])) || '';
+const X = (...t) => esc(L(t));
+// Arabic counts: 1 and 2 have their own words, 3–10 take the plural, 11 and up the singular
+const arN = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`;
+const ppA = n => arN(n, 'شخص واحد', 'شخصين', 'أشخاص', 'شخصًا');
+const forA = n => (n <= 2 ? 'ل' : 'لـ') + ppA(n);
+const T = {
+  brand: ['Ramadan Kitchen', 'रमज़ान की रसोई', 'Kusina ng Ramadan', 'مطبخ رمضان'], today: ['Today', 'आज', 'Ngayon', 'اليوم'], days: ['30 days', '30 दिन', '30 araw', '30 يومًا'], shop: ['Shopping', 'ख़रीदारी', 'Pamimili', 'التسوق'], setup: ['Settings', 'सेटिंग्स', 'Settings', 'الإعدادات'],
+  suhoor: ['Suhoor', 'सहरी', 'Suhoor', 'السحور'], iftar: ['Iftar', 'इफ़्तार', 'Iftar', 'الإفطار'], dinner: ['Dinner', 'रात का खाना', 'Hapunan', 'العشاء'], snack: ['Evening snack', 'शाम का स्नैक', 'Meryenda sa gabi', 'وجبة خفيفة مسائية'],
+  early: ['Start early today', 'आज पहले से शुरू करें', 'Simulan nang maaga ngayon', 'ابدأ مبكرًا اليوم'], tonight: ['Tonight, for tomorrow', 'आज रात, कल के लिए', 'Ngayong gabi, para bukas', 'الليلة، استعدادًا للغد'],
+  plate: ['Each plate on the calorie plan', 'डाइट वाली हर प्लेट', 'Bawat plato ng naka-diet', 'طبق كل شخص في خطة السعرات'], ing: ['Ingredients', 'सामग्री', 'Mga sangkap', 'المكونات'], steps: ['Steps', 'बनाने का तरीका', 'Paraan ng pagluluto', 'طريقة التحضير'],
+  cook: ['Cook step by step', 'एक-एक स्टेप से पकाएँ', 'Magluto nang paisa-isang hakbang', 'اطبخ خطوة بخطوة'],
+  leftover: ['Leftover from yesterday. No cooking needed, just serve.', 'कल का बचा हुआ। पकाने की ज़रूरत नहीं, बस परोसें।', 'Tira kahapon. Hindi na kailangang lutuin, ihain na lang.', 'متبقٍ من الأمس. لا حاجة للطبخ، قدّمه فقط.'],
+  water: ['Water through the night', 'रात भर पानी', 'Tubig buong gabi', 'الماء طوال الليل'], back: ['Back', 'पीछे', 'Bumalik', 'رجوع'], next: ['Next', 'आगे', 'Susunod', 'التالي'], finish: ['Finished', 'हो गया', 'Tapos na', 'انتهيت'],
+  howMeasure: ['How to measure portions', 'हिस्सा कैसे नापें', 'Paano sukatin ang porsyon', 'كيف تقيس الحصص'], cookingFor: ['Cooking for', 'कितने लोगों के लिए', 'Ilang tao ang kakain', 'عدد الأشخاص'],
+  copy: ['Copy list', 'सूची कॉपी करें', 'Kopyahin ang listahan', 'نسخ القائمة'], copied: ['Copied. Paste it into WhatsApp or notes.', 'कॉपी हो गई। WhatsApp या नोट्स में पेस्ट करें।', 'Nakopya na. I-paste sa WhatsApp o notes.', 'تم النسخ. الصقها في واتساب أو في الملاحظات.'],
+  measures: ['How to measure', 'कैसे नापें', 'Paano sumukat', 'كيف تقيس'], lang: ['Language', 'भाषा', 'Wika', 'اللغة'], times: ['Prayer and meal times', 'नमाज़ और खाने का समय', 'Oras ng dasal at pagkain', 'مواعيد الصلاة والوجبات'],
+  day: ['Day', 'दिन', 'Araw', 'اليوم'], saved: ['Saved', 'सेव हो गया', 'Na-save', 'تم الحفظ'], seeRecipe: ['See the recipe', 'रेसिपी देखें', 'Tingnan ang recipe', 'عرض الوصفة'], side: ['On the side', 'साथ में', 'Kasama sa plato', 'أطباق جانبية'],
+  waSend: ['Send on WhatsApp', 'WhatsApp पर भेजें', 'Ipadala sa WhatsApp', 'أرسل على واتساب']
+};
+const XT = k => esc(L(T[k]));
+const fmtN = n => Number(n).toLocaleString('en-US');
+
+// ---------- dates (local)
+const pd = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y || 2027, (m || 2) - 1, d || 8); };
+const dayDate = n => { const d = pd(S.start); d.setDate(d.getDate() + n - 1); return d; };
+const ramadanDay = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((t - pd(S.start)) / 864e5) + 1; };
+const fmtL = (d, o, lc) => { try { return d.toLocaleDateString(lc, o); } catch (e) { return d.toDateString(); } };
+const LONG = { weekday: 'long', day: 'numeric', month: 'long' };
+const clampDay = n => Math.min(30, Math.max(1, n | 0));
+
+// ---------- prayer times: Ja'fari method (Leva Institute, Qum): Fajr 16°, Maghrib 4°
+const CITIES = { muscat: ['Muscat', 'मस्कट', 23.588, 58.383, 4, 'مسقط'], seeb: ['Seeb', 'सीब', 23.670, 58.189, 4, 'السيب'], sohar: ['Sohar', 'सोहार', 24.347, 56.709, 4, 'صحار'], nizwa: ['Nizwa', 'निज़वा', 22.933, 57.533, 4, 'نزوى'],
+  sur: ['Sur', 'सूर', 22.567, 59.529, 4, 'صور'], salalah: ['Salalah', 'सलालाह', 17.019, 54.089, 4, 'صلالة'], dubai: ['Dubai', 'दुबई', 25.205, 55.271, 4, 'دبي'], abudhabi: ['Abu Dhabi', 'अबू धाबी', 24.454, 54.377, 4, 'أبوظبي'],
+  doha: ['Doha', 'दोहा', 25.286, 51.531, 3, 'الدوحة'], manama: ['Manama', 'मनामा', 26.228, 50.586, 3, 'المنامة'], kuwait: ['Kuwait City', 'कुवैत सिटी', 29.376, 47.977, 3, 'مدينة الكويت'], riyadh: ['Riyadh', 'रियाद', 24.713, 46.675, 3, 'الرياض'] };
+const city = () => CITIES[S.pt.city] || CITIES.muscat;
+const sunTimes = (() => {
+  const dtr = d => d * Math.PI / 180, rtd = r => r * 180 / Math.PI, sin = d => Math.sin(dtr(d)), cos = d => Math.cos(dtr(d));
+  const asin = x => rtd(Math.asin(x)), acos = x => rtd(Math.acos(Math.max(-1, Math.min(1, x)))), atan2 = (y, x) => rtd(Math.atan2(y, x));
+  const fix = (a, b) => { a -= b * Math.floor(a / b); return a < 0 ? a + b : a; };
+  const julian = (y, m, d) => { if (m <= 2) { y -= 1; m += 12; } const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4); return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5; };
+  const sun = jd => { const D = jd - 2451545, g = fix(357.529 + .98560028 * D, 360), q = fix(280.459 + .98564736 * D, 360), Lg = fix(q + 1.915 * sin(g) + .02 * sin(2 * g), 360), e = 23.439 - .00000036 * D;
+    return { decl: asin(sin(e) * sin(Lg)), eqt: q / 15 - fix(atan2(cos(e) * sin(Lg), cos(Lg)) / 15, 24) }; };
+  return (y, m, d, lat, lng, tz) => {
+    const jd = julian(y, m, d) - lng / 360, mid = t => fix(12 - sun(jd + t).eqt, 24);
+    const at = (ang, t, ccw) => { const dec = sun(jd + t).decl, x = acos((-sin(ang) - sin(dec) * sin(lat)) / (cos(dec) * cos(lat))) / 15; return mid(t) + (ccw ? -x : x); };
+    const k = tz - lng / 15;
+    return { fajr: at(16, 5 / 24, 1) + k, maghrib: at(4, .75) + k };
+  };
+})();
+const tCache = new Map();
+function times(n) {
+  const d = dayDate(n), c = city(), P = S.pt, key = [d.toDateString(), c[0], P.lead, P.din, P.fa, P.ma].join('|');
+  if (!tCache.has(key)) {
+    const o = sunTimes(d.getFullYear(), d.getMonth() + 1, d.getDate(), c[2], c[3], c[4]);
+    const fajr = Math.floor(o.fajr * 60) + (Number(P.fa) || 0), iftar = Math.ceil(o.maghrib * 60) + (Number(P.ma) || 0);
+    tCache.set(key, { suh: fajr - (Number(P.lead) || 0), fajr, iftar, dinner: iftar + (Number(P.din) || 0) });
+  }
+  return tCache.get(key);
+}
+const clock = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return { h, t: `${h % 12 || 12}:${String(m % 60).padStart(2, '0')}` }; };
+const PER = h => [h < 12 ? 'am' : 'pm', h < 5 ? 'तड़के' : h < 12 ? 'सुबह' : h < 16 ? 'दोपहर' : h < 19 ? 'शाम' : 'रात', h < 5 ? 'ng madaling-araw' : h < 12 ? 'ng umaga' : h < 13 ? 'ng tanghali' : h < 18 ? 'ng hapon' : 'ng gabi', h < 12 ? 'ص' : 'م'];
+const tm = m => { const { h, t } = clock(m), p = PER(h); return [`${t} ${p[0]}`, `${p[1]} ${t}`, `${t} ${p[2]}`, `${t} ${p[3]}`]; };
+function whenOf(m, n) {
+  const t = times(n);
+  if (m === 'suhoor') { const b = tm(t.fajr); return [`Until the Fajr adhan at ${b[0]}`, `फ़ज्र की अज़ान (${b[1]}) तक`, `Hanggang adhan ng Fajr, ${b[2]}`, `حتى أذان الفجر الساعة ${b[3]}`]; }
+  if (m === 'iftar') return ["Ja'fari Maghrib. Break the fast, then pray Maghrib and Isha.", 'जाफ़री मग़रिब। रोज़ा खोलें, फिर मग़रिब और इशा की नमाज़।', 'Maghrib (Ja\'fari). Mag-iftar, saka magdasal ng Maghrib at Isha.', 'المغرب حسب التوقيت الجعفري. أفطر، ثم صلِّ المغرب والعشاء.'];
+  if (m === 'dinner') { const a = tm(t.dinner); return [`About ${a[0]}, after Maghrib and Isha prayers`, `लगभग ${a[1]}, मग़रिब और इशा की नमाज़ के बाद`, `Mga ${a[2]}, pagkatapos ng dasal ng Maghrib at Isha`, `حوالي ${a[3]}، بعد صلاتي المغرب والعشاء`]; }
+  return ['Later in the evening, if hungry', 'बाद में शाम को, भूख लगे तो', 'Mamayang gabi, kung nagugutom', 'لاحقًا في المساء، عند الجوع'];
+}
+const suhoorLead = (n, lab) => { const t = times(n), a = tm(t.suh), b = tm(t.fajr); return [`${lab[0]}: ${a[0]} to ${b[0]}. Stop eating at the Fajr adhan.`, `${lab[1]}: ${a[1]} से ${b[1]} तक। फ़ज्र की अज़ान पर खाना बंद।`, `${lab[2]}: ${a[2]} hanggang ${b[2]}. Tumigil kumain sa adhan ng Fajr.`, `${lab[3]}: من ${a[3]} إلى ${b[3]}. توقف عن الأكل عند أذان الفجر.`]; };
+const iftarLead = n => { const t = times(n), a = tm(t.iftar), b = tm(t.dinner); return [`Iftar at ${a[0]}, dinner at about ${b[0]}`, `इफ़्तार ${a[1]}, रात का खाना लगभग ${b[1]}`, `Iftar ${a[2]}, hapunan mga ${b[2]}`, `الإفطار ${a[3]}، والعشاء حوالي ${b[3]}`]; };
+function startAt(en, n) {
+  const F = { '½': .5, '¼': .25, '¾': .75 }, t = times(n), ref = w => /dinner/i.test(w) ? t.dinner : t.iftar;
+  let x;
+  if ((x = /(\d+)(½|¼|¾)?\s*hours?\s+before (iftar|dinner)/i.exec(en))) return ref(x[3]) - (Number(x[1]) + (F[x[2]] || 0)) * 60;
+  if ((x = /(\d+)\s*min(?:ute)?s?\s+before (iftar|dinner)/i.exec(en))) return ref(x[2]) - Number(x[1]);
+  if ((x = /takes about (\d+)(½|¼|¾)?\s*hours?/i.exec(en))) return t.iftar - (Number(x[1]) + (F[x[2]] || 0)) * 60;
+  return null;
+}
+
+// ---------- amounts
+const FRS = [[0, ''], [.125, '⅛'], [.25, '¼'], [1 / 3, '⅓'], [.5, '½'], [2 / 3, '⅔'], [.75, '¾'], [1, '']];
+function frac(x) {
+  if (x >= 20) return String(Math.round(x));
+  if (x >= 10) { const r = Math.round(x * 2) / 2; return r % 1 ? Math.floor(r) + '½' : String(r); }
+  let w = Math.floor(x), f = x - w, b = FRS[0], bd = 9;
+  for (const c of FRS) { const d = Math.abs(f - c[0]); if (d < bd - 1e-9) { bd = d; b = c; } }
+  if (b[0] === 1) { w++; b = FRS[0]; }
+  if (!w && !b[1]) return '⅛';
+  return (w || '') + b[1];
+}
+const U = { pc: ['', '', '', '', '', ''], clove: ['clove', 'cloves', 'कली', 'कलियाँ', 'butil', 'فص'], cup: ['cup', 'cups', 'कप', 'कप', 'tasa', 'كوب'], tbsp: ['tbsp', 'tbsp', 'बड़ा चम्मच', 'बड़े चम्मच', 'kutsara', 'ملعقة كبيرة'],
+  tsp: ['tsp', 'tsp', 'छोटा चम्मच', 'छोटे चम्मच', 'kutsarita', 'ملعقة صغيرة'], g: ['g', 'g', 'ग्राम', 'ग्राम', 'g', 'غ'], kg: ['kg', 'kg', 'किलो', 'किलो', 'kg', 'كغ'], ml: ['ml', 'ml', 'मि.ली.', 'मि.ली.', 'ml', 'مل'],
+  l: ['litre', 'litres', 'लीटर', 'लीटर', 'litro', 'لتر'], can: ['can', 'cans', 'डिब्बा', 'डिब्बे', 'lata', 'علبة'], bunch: ['bunch', 'bunches', 'गड्डी', 'गड्डी', 'bungkos', 'حزمة'], handful: ['handful', 'handfuls', 'मुट्ठी', 'मुट्ठी', 'dakot', 'حفنة'],
+  pinch: ['pinch', 'pinches', 'चुटकी', 'चुटकी', 'kurot', 'رشة'], slice: ['slice', 'slices', 'स्लाइस', 'स्लाइस', 'hiwa', 'شريحة'], sprig: ['sprig', 'sprigs', 'टहनी', 'टहनियाँ', 'sanga', 'عود'], stalk: ['stalk', 'stalks', 'डंठल', 'डंठल', 'tangkay', 'عود'],
+  pkg: ['pack', 'packs', 'पैकेट', 'पैकेट', 'pakete', 'عبوة'], cm: ['cm piece', 'cm piece', 'सेमी टुकड़ा', 'सेमी टुकड़ा', 'cm na piraso', 'سم'], '': ['', '', '', '', '', ''] };
+function scaleQ(q, u, f) {
+  let x = q * f, unit = u;
+  if (unit === 'tsp' && x >= 6) { x /= 3; unit = 'tbsp'; }
+  if (unit === 'tbsp' && x >= 12) { x /= 16; unit = 'cup'; }
+  if (unit === 'g' && x >= 1000) { x /= 1000; unit = 'kg'; }
+  if (unit === 'ml' && x >= 1000) { x /= 1000; unit = 'l'; }
+  return [x, unit];
+}
+function numTxt(x, unit, k) {
+  const w = I[k] && I[k].w;
+  if ((unit === 'pc' && w) || unit === 'clove' || unit === 'slice') return String(Math.max(1, Math.ceil(x - .05)));
+  if (unit === 'g') return String(x >= 100 ? Math.round(x / 10) * 10 : Math.max(5, Math.round(x / 5) * 5));
+  if (unit === 'kg' || unit === 'l') return String(Math.round(x * 10) / 10);
+  if (unit === 'ml') return String(Math.max(10, Math.round(x / 10) * 10));
+  return frac(x);
+}
+const cap = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+const nameOf = k => { const it = I[k] || { en: k, pl: k, hi: k, tl: k, ar: k }; return [cap(it.pl), it.hi, cap(it.tl || it.pl), it.ar || cap(it.pl)]; };
+function ingTxt(l, f) {
+  const [q, u, k, ne, nh, nt, na] = l, it = I[k] || { en: k, pl: k, hi: k, tl: k, ar: k }, itl = it.tl || it.en, iar = it.ar || it.en;
+  if (q == null) return [cap(it.pl) + ', ' + (ne || 'to taste'), it.hi + ', ' + (nh || 'स्वादानुसार'), cap(itl) + ', ' + (nt || 'ayon sa panlasa'), iar + '، ' + (na || 'حسب الرغبة')];
+  const [x, unit] = scaleQ(q, u, f), n = numTxt(x, unit, k), single = Number(n) === 1 || x <= 1.001;
+  const uu = U[unit] || U[''], name = unit === 'pc' ? (single ? it.en : it.pl) : it.pl;
+  if (ne === 'juice') return [`Juice of ${n} ${single ? it.en : it.pl}`, `${n} ${it.hi} का रस`, `Katas ng ${n} ${itl}`, `عصير ${n} حبة ${it.ar || it.en}`];
+  let en = [n, single ? uu[0] : uu[1], name].filter(Boolean).join(' '), hi = [n, single ? uu[2] : uu[3], it.hi].filter(Boolean).join(' '), tl = uu[4] ? `${n} ${uu[4]} ng ${itl}` : `${n} ${itl}`, ar = `${n} ${unit === 'pc' ? 'حبة' : uu[5] || ''} ${iar}`.replace(/  +/g, ' ');
+  if (ne) { en += ', ' + ne; hi += ', ' + (nh || ne); tl += ', ' + (nt || ne); ar += '، ' + (na || ne); }
+  return [en, hi, tl, ar];
+}
+const isHead = l => typeof l[0] === 'string';
+const rUp = f => f <= 0 ? 0 : (f < 1 ? Math.ceil(f / .25 - 1e-9) * .25 : Math.ceil(f / .5 - 1e-9) * .5);
+const MEALS = ['suhoor', 'iftar', 'dinner', 'snack'];
+const PP = { suhoor: 's', iftar: 'd', dinner: 'd', snack: 'p' };
+const ppl = m => Math.max(1, S.ppl[PP[m]] || 1);
+const dayK = D => D.suhoor.kcal + D.iftar.kcal + D.dinner.kcal + D.snack.kcal;
+
+// ---------- the day's menu: what can be chosen, and what was chosen
+function choices(n) {
+  const D = DAYS[n - 1], c = []; if (!D) return c;
+  D.suhoor.items.forEach(it => c.push({ m: 'suhoor', k: 'suhoor:' + it.r, kind: 'rec', it, r: it.r }));
+  if (D.suhoor.sides && D.suhoor.sides.length) c.push({ m: 'suhoor', k: 'suhoor:x', kind: 'x', lines: D.suhoor.sides });
+  c.push({ m: 'iftar', k: 'iftar:dates', kind: 'dates' });
+  c.push({ m: 'iftar', k: 'iftar:' + D.iftar.soup, kind: 'soup', r: D.iftar.soup });
+  D.dinner.items.forEach(it => c.push({ m: 'dinner', k: 'dinner:' + it.r, kind: 'rec', it, r: it.r }));
+  if (D.dinner.sides && D.dinner.sides.length) c.push({ m: 'dinner', k: 'dinner:x', kind: 'x', lines: D.dinner.sides });
+  if (D.snack.r) c.push({ m: 'snack', k: 'snack:' + D.snack.r, kind: 'rec', it: { r: D.snack.r }, r: D.snack.r });
+  else if (D.snack.items && D.snack.items.length) c.push({ m: 'snack', k: 'snack:x', kind: 'x', lines: D.snack.items });
+  return c;
+}
+const pickOf = n => Array.isArray(S.pick[n]) ? new Set(S.pick[n]) : null;
+const kindOf = k => { const [m, r] = k.split(':'); return m === 'snack' ? m : m + ':' + (r === 'x' || r === 'dates' ? r : m === 'iftar' ? 'soup' : 'rec'); };
+const relOK = (rel, set) => !rel || !set || rel.split(' ').some(x => x.endsWith(':*') ? [...set].some(k => k.startsWith(x.slice(0, -1))) : set.has(x));
+// "make for 2 days" dishes and the next day's leftovers follow each other's choices
+const keyIn = (D, r, test) => { if (!D) return null; for (const m of ['suhoor', 'dinner']) if (D[m].items.some(i => i.r === r && test(i))) return m + ':' + r; return null; };
+function isLeft(n, it) { if (!it.lo) return false; const p = pickOf(n - 1), k = keyIn(DAYS[n - 2], it.r, i => i.days === 2); return !k || !p || p.has(k); }
+function daysFor(n, it) { if (it.days !== 2) return it.days || 1; const p = pickOf(n + 1), k = keyIn(DAYS[n], it.r, i => i.lo); return (!k || !p || p.has(k)) ? 2 : 1; }
+function fac(n, it, P) { const r = R[it.r]; if (!r || isLeft(n, it)) return 0; const need = P * (it.p || 1) * daysFor(n, it); return r.sv === 1 ? need : rUp(need / r.sv); }
+const soupFac = (id, n, cups) => rUp(n * cups / R[id].cups);
+function cardInfo(n, c) {
+  const D = DAYS[n - 1];
+  if (c.kind === 'dates') return { ic: 'dates', n: ['Water and dates', 'पानी और खजूर', 'Tubig at dates', 'الماء والتمر'], sub: ['1 cup water and 2 small dates each', 'हर व्यक्ति 1 कप पानी और 2 छोटे खजूर', '1 tasang tubig at 2 maliit na dates bawat tao', 'لكل شخص كوب ماء وتمرتان صغيرتان'] };
+  if (c.kind === 'soup') { const r = R[c.r], cu = frac(D.iftar.cups); return { ic: r.ic, n: r.n, sub: [`${cu} cup${D.iftar.cups > 1 ? 's' : ''} each`, `हर व्यक्ति ${cu} कप`, `${cu} tasa bawat tao`, `${cu} كوب لكل شخص`] }; }
+  if (c.kind === 'x') { const nm = c.lines.map(l => nameOf(l[2])), lst = [0, 1, 2, 3].map(i => nm.map(x => x[i]).join(i === 3 ? '، ' : ', ')); return c.m === 'snack' ? { ic: 'snack', n: lst } : { ic: 'salad', n: T.side, sub: lst }; }
+  const r = R[c.r], it = c.it; let sub = null;
+  if (it.lo) sub = isLeft(n, it) ? ['Leftover from yesterday, just serve', 'कल का बचा हुआ, बस परोसें', 'Tira kahapon, ihain na lang', 'متبقٍ من الأمس، قدّمه فقط'] : ['Cook it fresh today', 'आज ताज़ा बनाएँ', 'Lutuin nang bago ngayon', 'اطبخه طازجًا اليوم'];
+  else if (it.days === 2) sub = ['Makes enough for tomorrow too', 'कल के लिए भी बन जाता है', 'Sapat pati para bukas', 'الكمية تكفي للغد أيضًا'];
+  return { ic: r.ic, n: r.n, sub };
+}
+
+// ---------- header, day strip and tabs
+function renderHead() {
+  $('#brand').textContent = L(T.brand);
+  $('#lngTxt').textContent = LNAME[S.lng];
+  document.documentElement.lang = S.lng === 'tl' ? 'fil' : S.lng;
+  document.documentElement.dir = S.lng === 'ar' ? 'rtl' : 'ltr';
+  const rd = ramadanDay(), st = $('#strip');
+  if (view === 'today') {
+    const d = dayDate(dayN);
+    $('#hrow').innerHTML = `<h1 class="dno">${XT('day')} ${dayN}<small>/ 30</small></h1><p class="ddate">${esc(fmtL(d, LONG, LOC[S.lng]))}${rd === dayN ? ` <span class="ttag">${XT('today')}</span>` : ''}</p>${rd >= 1 && rd <= 30 && rd !== dayN ? `<button class="gotoday" data-act="today">${X('Go to today', 'आज पर जाएँ', 'Pumunta sa ngayon', 'اذهب إلى اليوم')}</button>` : ''}`;
+    st.hidden = false;
+    const sl = st.scrollLeft;
+    st.innerHTML = DAYS.map(D => {
+      const n = D.d, p = pickOf(n), all = p && p.size && [...p].every(k => S.done[n + ':' + k]);
+      return `<button class="dc${n === dayN ? ' sel' : ''}${n === rd ? ' tdy' : ''}${p ? ' pl' : ''}${all ? ' dn' : ''}" data-act="goday" data-n="${n}" aria-label="${XT('day')} ${n}"${n === dayN ? ' aria-current="date"' : ''}><small>${esc(fmtL(dayDate(n), { weekday: S.lng === 'ar' ? 'narrow' : 'short' }, LOC[S.lng]))}</small><b>${n}</b><i></i></button>`;
+    }).join('');
+    st.scrollLeft = sl;
+    if (stripDay !== dayN) { stripDay = dayN; requestAnimationFrame(() => { const s = st.querySelector('.sel'); if (!s) return; const a = s.getBoundingClientRect(), b = st.getBoundingClientRect(); st.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2); }); }
+  } else { $('#hrow').innerHTML = `<h1 class="vtitle">${XT(view)}</h1>`; st.hidden = true; stripDay = 0; }
+  for (const v of ['today', 'days', 'shop', 'setup']) { const a = $('#t-' + v); a.setAttribute('aria-current', v === view ? 'page' : 'false'); a.querySelector('.tl1').textContent = L(T[v]); }
+}
+
+// ---------- today
+function renderToday() {
+  const n = dayN, D = DAYS[n - 1], rd = ramadanDay(), pick = pickOf(n), picking = !pick || editDay === n;
+  if (picking && !drafts[n]) drafts[n] = new Set(pick || []);
+  let h = '';
+  if (rd < 1) {
+    const k = 1 - rd, s0 = pd(S.start);
+    h += `<section class="note"><h2>${X(`Ramadan starts in ${k} day${k === 1 ? '' : 's'}`, `रमज़ान ${k} दिन में शुरू`, `Magsisimula ang Ramadan sa loob ng ${k} araw`, `يبدأ رمضان ${k === 1 ? 'غدًا' : k === 2 ? 'بعد يومين' : `بعد ${k} ${k <= 10 ? 'أيام' : 'يومًا'}`}`)}</h2><p>${X(`Expected on ${fmtL(s0, LONG, 'en-GB')}. Here is a preview of day ${n}.`, `उम्मीद: ${fmtL(s0, LONG, 'hi-IN')}। यह दिन ${n} की झलक है।`, `Inaasahan: ${fmtL(s0, LONG, 'fil-PH')}. Ito ang silip sa araw ${n}.`, `متوقع يوم ${fmtL(s0, LONG, LOC.ar)}. هذه نظرة مسبقة على اليوم ${n}.`)}</p>
+      <div class="row"><button class="btn pri" data-act="goshop" data-k="1-7"><svg class="i"><use href="#u-cart"/></svg>${X('Week 1 shopping list', 'पहले हफ़्ते की ख़रीदारी', 'Bibilhin para sa linggo 1', 'قائمة مشتريات الأسبوع الأول')}</button><a class="btn" href="#setup">${X('Change the start date', 'शुरू की तारीख़ बदलें', 'Palitan ang petsa ng simula', 'تغيير تاريخ البداية')}</a></div></section>`;
+    if (n === 1) h += taskCard('u-moon', ['The night before Ramadan', 'रमज़ान से पहली रात', 'Ang gabi bago mag-Ramadan', 'الليلة السابقة لرمضان'], DAYS[0].night.filter(t => relOK(t[4], pick)), '0:night', true, suhoorLead(1, ['First suhoor', 'पहली सहरी', 'Unang suhoor', 'أول سحور']));
+  } else if (rd > 30) h += `<section class="note"><h2>${X('Eid Mubarak!', 'ईद मुबारक!', 'Eid Mubarak!', 'عيد مبارك!')}</h2><p>${X('The 30 days are finished. You can still open any day.', '30 दिन पूरे हो गए। आप कोई भी दिन खोल सकते हैं।', 'Tapos na ang 30 araw. Puwede mo pa ring buksan ang kahit anong araw.', 'انتهت الأيام الثلاثون. لا يزال بإمكانك فتح أي يوم.')}</p></section>`;
+  h += picking ? pickView(n, D, pick) : planView(n, D, pick);
+  $('#view').innerHTML = h;
+}
+function mealBlock(n, D, m, inner) {
+  const t = times(n), kc = D[m].kcal;
+  let tmH;
+  if (m === 'snack') tmH = `<span class="tm"><svg class="i"><use href="#u-moon"/></svg></span>`;
+  else { const c = clock(m === 'suhoor' ? t.suh : m === 'iftar' ? t.iftar : t.dinner), p = esc(S.lng === 'tl' ? (c.h < 12 ? 'AM' : 'PM') : L(PER(c.h))); tmH = `<span class="tm">${S.lng === 'hi' ? `<small>${p}</small>${c.t}` : `${c.t}<small>${p}</small>`}</span>`; }
+  return `<li class="ml m-${m}"><span class="dot" aria-hidden="true"></span><div class="mh">${tmH}<h3>${XT(m)}</h3>${kc ? `<span class="kc">${kc} ${S.lng === 'ar' ? 'سعرة' : 'kcal'}</span>` : ''}</div><p class="mw">${esc(L(whenOf(m, n)))}</p>${inner}</li>`;
+}
+function pickView(n, D, pick) {
+  const set = drafts[n], all = choices(n), prev = pickOf(n - 1), allOn = all.every(c => set.has(c.k));
+  let h = `<section class="intro"><h2>${pick ? X("Change today's dishes", 'आज के व्यंजन बदलें', 'Palitan ang mga ulam ngayon', 'تغيير أطباق اليوم') : X('What will you cook today?', 'आज क्या बनाएँगे?', 'Ano ang lulutuin ngayon?', 'ماذا ستطبخ اليوم؟')}</h2>
+    <p>${X('Tap each dish you want to make. Their recipes appear when you press Show recipes.', 'जो-जो बनाना है उस पर टैप करें। "रेसिपी दिखाएँ" दबाते ही रेसिपी आ जाएँगी।', 'I-tap ang bawat ulam na gusto mong gawin. Lalabas ang mga recipe pagpindot mo ng "Ipakita ang mga recipe".', 'اضغط على كل طبق تريد تحضيره. تظهر وصفاتها عند الضغط على "عرض الوصفات".')}</p>
+    <div class="qa"><button class="pill" data-act="pickall">${allOn ? X('Clear all', 'सब हटाएँ', 'Alisin lahat', 'إلغاء الكل') : X('Choose everything', 'सब चुनें', 'Piliin lahat', 'اختيار الكل')}</button>${prev && prev.size ? `<button class="pill" data-act="picklike">${X('Same meals as yesterday', 'कल जैसे खाने', 'Gaya ng kahapon', 'نفس وجبات الأمس')}</button>` : ''}${pick ? `<button class="pill" data-act="pickcancel">${X('Cancel', 'रद्द करें', 'Kanselahin', 'إلغاء')}</button>` : ''}</div></section>`;
+  h += `<ol class="tline">${MEALS.map(m => mealBlock(n, D, m, all.filter(c => c.m === m).map(c => pickCard(n, c, set)).join(''))).join('')}</ol>`;
+  h += timesNote();
+  h += `<div class="cta"><button class="go" data-act="pickdone"${set.size ? '' : ' disabled'}><span>${X('Show recipes', 'रेसिपी दिखाएँ', 'Ipakita ang mga recipe', 'عرض الوصفات')}</span><b id="pcount">${set.size}</b></button></div>`;
+  return h;
+}
+function pickCard(n, c, set) {
+  const on = set.has(c.k), f = cardInfo(n, c);
+  return `<div class="pw"><button class="pc" data-act="pick" data-k="${esc(c.k)}" aria-pressed="${on}"><span class="pi"><svg class="ico"><use href="#f-${f.ic}"/></svg></span><span class="pn"><b>${esc(L(f.n))}</b>${f.sub ? `<small>${esc(L(f.sub))}</small>` : ''}</span><span class="pk" aria-hidden="true"><svg class="i"><use href="#u-check"/></svg></span></button>${c.r ? `<button class="see" data-act="peek" data-r="${c.r}" aria-label="${XT('seeRecipe')}"><svg class="i"><use href="#u-book"/></svg>${X('See', 'देखें', 'Tingnan', 'عرض')}</button>` : ''}</div>`;
+}
+function planView(n, D, pick) {
+  const all = choices(n).filter(c => pick.has(c.k)), meals = MEALS.filter(m => all.some(c => c.m === m));
+  const kc = meals.reduce((a, m) => a + D[m].kcal, 0), full = dayK(D);
+  let h = `<section class="intro"><div class="ph1"><h2>${X("Today's menu", 'आज का मेन्यू', 'Menu ngayon', 'قائمة اليوم')}</h2><button class="pill" data-act="pickedit"><svg class="i"><use href="#u-edit"/></svg>${X('Change dishes', 'व्यंजन बदलें', 'Palitan ang ulam', 'تغيير الأطباق')}</button></div>
+    <p class="kcal"><b>${fmtN(kc)}</b>${X(`kcal a person for these meals${kc !== full ? `, out of ${fmtN(full)} on the full plan` : ''}`, `किलो कैलोरी हर व्यक्ति, इन खानों में${kc !== full ? ` (पूरे प्लान में ${fmtN(full)})` : ''}`, `kcal bawat tao sa mga pagkaing ito${kc !== full ? ` (${fmtN(full)} sa buong plano)` : ''}`, `سعرة حرارية للشخص في هذه الوجبات${kc !== full ? ` (من أصل ${fmtN(full)} في الخطة الكاملة)` : ''}`)}</p>
+    <div class="bar" role="img" aria-label="${esc(meals.map(m => L(T[m]) + ' ' + D[m].kcal).join(', '))}">${meals.map(m => `<i class="m-${m}" style="width:${(D[m].kcal / kc * 100).toFixed(1)}%"></i>`).join('')}</div>
+    <ul class="legend">${meals.map(m => `<li class="m-${m}">${XT(m)} ${D[m].kcal}</li>`).join('')}</ul>
+    ${waBtn(waHref(inLang(() => menuText(n))), n === ramadanDay() ? X("Send today's menu on WhatsApp", 'आज का मेन्यू WhatsApp पर भेजें', 'Ipadala sa WhatsApp ang menu ngayon', 'أرسل قائمة اليوم على واتساب') : X(`Send the day ${n} menu on WhatsApp`, `दिन ${n} का मेन्यू WhatsApp पर भेजें`, `Ipadala sa WhatsApp ang menu ng araw ${n}`, `أرسل قائمة اليوم ${n} على واتساب`), ' wide')}</section>`;
+  const early = D.early.filter(t => relOK(t[4], pick));
+  if (early.length) h += taskCard('u-clock', T.early, early, n + ':early', false, iftarLead(n), n);
+  h += `<ol class="tline">${meals.map(m => mealBlock(n, D, m, all.filter(c => c.m === m).map(c => planCard(n, c)).join('') + mealExtras(n, D, m))).join('')}</ol>`;
+  h += timesNote() + tonightCard(n) + waterCard();
+  return h;
+}
+function planCard(n, c) {
+  const P = ppl(c.m), dk = `${n}:${c.k}`, dn = !!S.done[dk], f = cardInfo(n, c);
+  const doneBtn = `<button class="dn" data-act="done" data-k="${esc(dk)}" aria-pressed="${dn}" aria-label="${X('Mark as done', 'पूरा हुआ', 'Markahang tapos', 'تم')}"><svg class="i"><use href="#u-check"/></svg></button>`;
+  if (c.kind === 'x' || c.kind === 'dates') {
+    const lines = c.kind === 'dates' ? [[1, 'cup', 'water'], [2, 'pc', 'dates', 'or 1 Medjool each', 'या हर व्यक्ति को 1 मेडजूल', 'o 1 Medjool bawat tao', 'أو تمرة مجدول واحدة لكل شخص']] : c.lines;
+    return `<div class="dcard${dn ? ' isdone' : ''}"><div class="dtop"><span class="dopen"><span class="pi"><svg class="ico"><use href="#f-${f.ic}"/></svg></span><span class="pn"><b>${esc(L(c.kind === 'x' && c.m !== 'snack' ? T.side : f.n))}</b><small>${X(`For ${P} ${P === 1 ? 'person' : 'people'}`, `${P} लोगों के लिए`, `Para sa ${P} tao`, `${forA(P)}`)}</small></span></span>${doneBtn}</div><ul class="ing">${lines.map((l, i) => ingLi(l, P, `${n}:${c.k}:${i}`, l[7])).join('')}</ul></div>`;
+  }
+  const r = R[c.r]; let sub;
+  if (c.kind === 'soup') { const x = frac(soupFac(c.r, P, DAYS[n - 1].iftar.cups)); sub = [`Make ×${x} for ${P} people`, `${P} लोगों के लिए ×${x} बनाएँ`, `Gumawa ng ×${x} para sa ${P} tao`, `حضّر ×${x} ${forA(P)}`]; }
+  else if (isLeft(n, c.it)) sub = ['Leftover from yesterday, just serve', 'कल का बचा हुआ, बस परोसें', 'Tira kahapon, ihain na lang', 'متبقٍ من الأمس، قدّمه فقط'];
+  else { const x = frac(fac(n, c.it, P)), two = daysFor(n, c.it) > 1; sub = [`Make ×${x} for ${P} ${P === 1 ? 'person' : 'people'}${two ? ', enough for 2 days' : ''}`, `${P} लोगों के लिए ×${x} बनाएँ${two ? ' (2 दिन के लिए)' : ''}`, `Gumawa ng ×${x} para sa ${P} tao${two ? ' (para sa 2 araw)' : ''}`, `حضّر ×${x} ${forA(P)}${two ? '، تكفي ليومين' : ''}`]; }
+  return `<div class="dcard${dn ? ' isdone' : ''}"><div class="dtop"><button class="dopen" data-act="rec" data-m="${c.m}" data-k="${esc(c.k)}"><span class="pi"><svg class="ico"><use href="#f-${r.ic}"/></svg></span><span class="pn"><b>${esc(L(r.n))}</b><small>${esc(L(sub))}</small></span><span class="chev"><svg class="i fx"><use href="#u-r"/></svg></span></button>${doneBtn}</div></div>`;
+}
+function mealExtras(n, D, m) {
+  let h = '';
+  const tip = D[m].tip;
+  if (tip) h += `<p class="tip"><svg class="i"><use href="#u-clock"/></svg><span>${esc(L(tip))}</span></p>`;
+  let plate = D[m].plate;
+  if (m === 'iftar') { const r = R[D.iftar.soup], c = frac(D.iftar.cups); plate = [['cup', '1 cup water', '1 कप पानी', '1 tasang tubig', 'كوب ماء'], ['piece', '2 small dates (or 1 Medjool)', '2 छोटे खजूर (या 1 मेडजूल)', '2 maliit na dates (o 1 Medjool)', 'تمرتان صغيرتان (أو تمرة مجدول واحدة)'], ['bowl', `${c} cups ${r.n[0]}`, `${c} कप ${r.n[1]}`, `${c} tasang ${r.n[2]}`, `${c} كوب من ${r.n[3]}`]]; }
+  if (plate) h += `<details class="plate"><summary>${XT('plate')}</summary><ul>${plate.map(p => `<li><svg class="i"><use href="#p-${p[0]}"/></svg><span>${esc(L(p.slice(1)))}</span></li>`).join('')}</ul><button class="lnk" data-act="measures">${XT('howMeasure')}</button></details>`;
+  return h;
+}
+const timesNote = () => `<p class="tnote"><svg class="i"><use href="#u-clock"/></svg><span>${X(`${city()[0]}, Ja'fari times. They are approximate, so follow your local adhan.`, `${city()[1]}, जाफ़री समय। ये अनुमानित हैं, इसलिए स्थानीय अज़ान मानें।`, `${city()[0]}, oras na Ja'fari. Tinatayang oras lang, kaya sundin ang lokal na adhan.`, `${city()[5]}، التوقيت الجعفري. المواعيد تقريبية، فاتبع الأذان المحلي.`)} <a href="#setup">${X('Change', 'बदलें', 'Palitan', 'تغيير')}</a></span></p>`;
+function taskCard(icon, title, items, key, dark, lead, sd, extra) {
+  return `<section class="task${dark ? ' ton' : ''}"><h3><svg class="i"><use href="#${icon}"/></svg>${esc(L(title))}</h3>${lead ? `<p class="lead">${esc(L(lead))}</p>` : ''}${items.length ? `<ul>${items.map((t, i) => {
+    const k = key + ':' + i, on = !!S.tick[k], st = sd ? startAt(t[0], sd) : null;
+    return `<li class="${on ? 'got' : ''}"><button class="tk" data-act="tick" data-k="${esc(k)}" aria-pressed="${on}" aria-label="${X('Mark done', 'हो गया', 'Markahang tapos', 'تم')}"><svg class="i"><use href="#u-check"/></svg></button><span>${st != null ? `<span class="tchip"><svg class="i"><use href="#u-clock"/></svg>${esc(L(tm(st)))}</span>` : ''}${esc(L(t))}</span></li>`; }).join('')}</ul>` : ''}${extra || ''}</section>`;
+}
+function tonightCard(n) {
+  const N = DAYS[n]; if (!N) return '';
+  const np = pickOf(n + 1), cur = pickOf(n);
+  const tasks = N.night.filter(t => relOK(t[4], np));
+  const lo = N.suhoor.items.filter(it => it.lo).some(it => { const k = keyIn(DAYS[n - 1], it.r, i => i.days === 2); return (!cur || !k || cur.has(k)) && (!np || np.has('suhoor:' + it.r)); });
+  if (lo) tasks.push(["Tomorrow's suhoor is today's leftovers. Keep them covered in the fridge.", 'कल की सहरी आज का बचा खाना है। ढककर फ्रिज में रखें।', 'Ang suhoor bukas ay ang tira ngayon. Itago nang may takip sa ref.', 'سحور الغد من بقايا اليوم. احفظها مغطاة في الثلاجة.', '']);
+  const extra = np ? '' : `<button class="pill alt" data-act="goday" data-n="${n + 1}">${X("Choose tomorrow's dishes", 'कल के व्यंजन चुनें', 'Piliin ang mga ulam bukas', 'اختر أطباق الغد')}</button>`;
+  return taskCard('u-moon', T.tonight, tasks, (n + 1) + ':night', true, suhoorLead(n + 1, ["Tomorrow's suhoor", 'कल की सहरी', 'Suhoor bukas', 'سحور الغد']), 0, extra);
+}
+const WATER = [['1 glass when you wake up', 'उठते ही 1 गिलास', '1 baso pagkagising', 'كوب عند الاستيقاظ'], ['1 glass during suhoor', 'सहरी में 1 गिलास', '1 baso habang nagsu-suhoor', 'كوب أثناء السحور'], ['1 cup to break the fast', 'रोज़ा खोलते समय 1 कप', '1 tasa sa pag-iftar', 'كوب عند الإفطار'],
+  ['1 glass after the prayers', 'नमाज़ के बाद 1 गिलास', '1 baso pagkatapos magdasal', 'كوب بعد الصلاة'], ['1 cup water or sugar-free tea after dinner', 'खाने के बाद 1 कप पानी या बिना चीनी चाय', '1 tasang tubig o tsaang walang asukal pagkatapos ng hapunan', 'كوب ماء أو شاي بدون سكر بعد العشاء'],
+  ['Keep sipping water through the evening', 'शाम भर थोड़ा-थोड़ा पानी पीते रहें', 'Uminom-inom ng tubig buong gabi', 'اشرب الماء على دفعات طوال المساء'], ['1 or 2 glasses before bed', 'सोने से पहले 1–2 गिलास', '1 o 2 baso bago matulog', 'كوب أو كوبان قبل النوم']];
+const GLASS = '<svg viewBox="0 0 18 24" aria-hidden="true"><path d="M2 2h14l-2 19a2 2 0 0 1-2 1.8H6A2 2 0 0 1 4 21z" fill="none" stroke="#0a7f8a" stroke-width="1.6"/><path d="M3.3 9h11.4l-1.3 12a1.2 1.2 0 0 1-1.2 1H5.8a1.2 1.2 0 0 1-1.2-1z" fill="#5cc4cf"/></svg>';
+const waterCard = () => `<section class="water"><h3>${XT('water')}</h3><ol>${WATER.map(w => `<li>${GLASS}<span>${esc(L(w))}</span></li>`).join('')}</ol></section>`;
+function ingLi(l, f, key, how) {
+  const on = !!S.tick[key];
+  return `<li class="${on ? 'got' : ''}"><button class="tk" data-act="tick" data-k="${esc(key)}" aria-pressed="${on}" aria-label="${X('Got it', 'तैयार', 'Nakuha na', 'جاهز')}"><svg class="i"><use href="#u-check"/></svg></button><span>${esc(L(ingTxt(l, f)))}${how ? ` <button class="lnk" data-act="peek" data-r="${esc(how)}">${X('How?', 'कैसे?', 'Paano?', 'كيف؟')}</button>` : ''}</span></li>`;
+}
+
+// ---------- recipe sheets
+const sheetHead = (cls, ic, title, sub, back) => `<header class="sh ${cls}"><button class="x" data-act="${back ? 'unpeek' : 'close'}" aria-label="${back ? XT('back') : X('Close', 'बंद करें', 'Isara', 'إغلاق')}"><svg class="i${back ? ' fx' : ''}"><use href="#u-${back ? 'l' : 'x'}"/></svg></button><span class="shi">${/^[up]-/.test(ic) ? `<svg class="i"><use href="#${ic}"/></svg>` : `<svg class="ico"><use href="#f-${ic}"/></svg>`}</span><div><h2 id="sheetTitle">${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div></header>`;
+const pgLine = r => r.pg ? `<p class="pg"><svg class="i"><use href="#u-book"/></svg><span>${X('Guidebook page', 'गाइडबुक पेज', 'Pahina sa guidebook', 'صفحة الدليل')} ${r.pg}</span></p>` : '';
+function creditTop(r) {
+  if (!r.by && !r.src) return '';
+  const ext = href => `href="${esc(href)}" target="_blank" rel="noopener"`, vid = r.src && r.src.includes('#recipe-video');
+  let h = '<div class="src">';
+  if (r.by) h += `<p class="by">${X(`Recipe by ${r.by}`, `रेसिपी: ${r.by}`, `Recipe ni ${r.by}`, `الوصفة من ${r.by}`)}</p>`;
+  if (r.src) h += `<a class="btn" ${ext(r.src)}><svg class="i"><use href="#u-ext"/></svg>${vid ? X('Watch the video and original recipe', 'वीडियो और असली रेसिपी देखें', 'Panoorin ang video at orihinal na recipe', 'شاهد الفيديو والوصفة الأصلية') : X('See the original recipe with photos', 'फ़ोटो के साथ असली रेसिपी देखें', 'Tingnan ang orihinal na recipe na may litrato', 'شاهد الوصفة الأصلية بالصور')}</a>`;
+  const links = [];
+  if (r.ig) links.push(`<a class="btn" ${ext(r.ig)}><svg class="i"><use href="#u-ext"/></svg><span>Instagram <b>@${esc(r.igh)}</b></span></a>`);
+  if (r.yt) links.push(`<a class="btn" ${ext(r.yt)}><svg class="i"><use href="#u-ext"/></svg><span>YouTube</span></a>`);
+  if (links.length) h += `<div class="links">${links.join('')}</div>`;
+  if (r.src) h += `<small>${X(`${r.site} is the creator's own site. Her version may differ a little, so use the amounts in this app.`, `${r.site} बनाने वाली की अपनी साइट है। उनकी रेसिपी थोड़ी अलग हो सकती है, इसलिए मात्रा इसी ऐप वाली लें।`, `Ang ${r.site} ay sariling site ng gumawa. Puwedeng medyo iba ang kanya, kaya sundin ang dami sa app na ito.`, `${r.site} هو موقع صاحبة الوصفة. قد تختلف وصفتها قليلًا، لذا استخدم الكميات الموجودة في هذا التطبيق.`)}</small>`;
+  return h + '</div>';
+}
+const peopleBar = (m, P) => `<div class="pplbar"><span>${XT('cookingFor')}</span><div class="stp"><button data-act="ppl" data-k="${PP[m]}" data-d="-1" aria-label="${X('Fewer people', 'कम लोग', 'Bawasan', 'أشخاص أقل')}"><svg class="i"><use href="#u-minus"/></svg></button><output>${P}</output><button data-act="ppl" data-k="${PP[m]}" data-d="1" aria-label="${X('More people', 'ज़्यादा लोग', 'Dagdagan', 'أشخاص أكثر')}"><svg class="i"><use href="#u-plus"/></svg></button></div></div>`;
+const recCore = (r, f, base) => `<h4>${XT('ing')}</h4><ul class="ing">${r.ing.map((l, i) => isHead(l) ? `<li class="sub">${esc(L(l))}</li>` : ingLi(l, f, `${base}:${i}`)).join('')}</ul>
+  <button class="btn pri cta2" data-act="cook" data-r="${r.id}" data-f="${f}"><svg class="i fx"><use href="#u-r"/></svg>${XT('cook')}</button>
+  <h4>${XT('steps')}</h4><ol class="steps">${r.st.map((s, i) => `<li><span>${esc(L(s))}</span>${s[4] ? `<button class="tch" data-act="timer" data-r="${r.id}" data-i="${i}"><svg class="i"><use href="#u-timer"/></svg>${s[4]} min</button>` : ''}</li>`).join('')}</ol>${pgLine(r)}`;
+function openRec(m, k) {
+  const n = dayN, c = choices(n).find(x => x.k === k); if (!c) return;
+  const r = R[c.r], P = ppl(m), sub = S.lng === 'ar' ? `${L(T[m])}، ${L(T.day)} ${n}` : `${L(T[m])}, ${L(T.day).toLowerCase()} ${n}`;
+  sheet = { t: 'rec', m, k };
+  let body;
+  if (c.kind === 'rec' && isLeft(n, c.it)) body = `<p class="lo">${XT('leftover')}</p>${creditTop(r)}<button class="btn" data-act="peek" data-r="${c.r}"><svg class="i"><use href="#u-book"/></svg>${XT('seeRecipe')}</button>`;
+  else {
+    let f, why;
+    if (c.kind === 'soup') { const cups = DAYS[n - 1].iftar.cups; f = soupFac(c.r, P, cups); why = [`One pot makes about ${r.cups} cups. ${P} people × ${frac(cups)} cups each.`, `एक बार में लगभग ${r.cups} कप बनता है। ${P} लोग × ${frac(cups)} कप।`, `Ang isang kaldero ay mga ${r.cups} tasa. ${P} tao × ${frac(cups)} tasa bawat isa.`, `القدر الواحد يعطي حوالي ${r.cups} كوب. ${ppA(P)} × ${frac(cups)} كوب لكل شخص.`]; }
+    else { f = fac(n, c.it, P); const dd = daysFor(n, c.it), need = P * (c.it.p || 1) * dd; why = r.sv === 1 ? ['One for each person.', 'हर व्यक्ति के लिए एक।', 'Isa bawat tao.', 'واحد لكل شخص.'] : [`One batch makes ${r.sv} portions and you need ${frac(need)}${dd > 1 ? ', for 2 days' : ''}.`, `एक बार में ${r.sv} हिस्से बनते हैं और चाहिए ${frac(need)}${dd > 1 ? ' (2 दिन)' : ''}।`, `Ang isang luto ay ${r.sv} porsyon at kailangan ${frac(need)}${dd > 1 ? ' (2 araw)' : ''}.`, `الوصفة الواحدة تعطي ${r.sv} حصص وتحتاج ${frac(need)}${dd > 1 ? ' ليومين' : ''}.`]; }
+    body = creditTop(r) + peopleBar(m, P) + `<div class="mult"><b>×${frac(f)}</b><span>${esc(L(why))}</span></div>` + recCore(r, f, `${n}:${k}`);
+  }
+  showOv('#sheet', sheetHead('m-' + m, r.ic, L(r.n), sub) + `<div class="pb m-${m}">${body}</div>`);
+}
+function openPeek(id) {
+  const r = R[id], back = sheet && sheet.t === 'rec' ? { m: sheet.m, k: sheet.k } : null;
+  sheet = { t: 'peek', id, back };
+  showOv('#sheet', sheetHead('m-peek', r.ic, L(r.n), L(['The recipe as written in the book', 'जैसी किताब में लिखी है', 'Ang recipe ayon sa libro', 'الوصفة كما في الكتاب']), !!back) + `<div class="pb m-peek">${creditTop(r)}<h4>${XT('ing')}</h4><ul class="ing">${r.ing.map(l => isHead(l) ? `<li class="sub">${esc(L(l))}</li>` : `<li><span>${esc(L(ingTxt(l, 1)))}</span></li>`).join('')}</ul><h4>${XT('steps')}</h4><ol class="steps">${r.st.map(s => `<li><span>${esc(L(s))}</span></li>`).join('')}</ol>${pgLine(r)}</div>`);
+}
+const MEAS = [['palm', 'Palm of your hand = 1 portion of meat, chicken or fish (about 140 g)', 'हथेली = मांस, चिकन या मछली का 1 हिस्सा (लगभग 140 ग्राम)', 'Palad ng kamay = 1 porsyon ng karne, manok o isda (mga 140 g)', 'كف اليد = حصة واحدة من اللحم أو الدجاج أو السمك (حوالي 140 غ)'],
+  ['fist', 'Closed fist = about 1 cup (rice, pasta, salad)', 'बंद मुट्ठी = लगभग 1 कप (चावल, पास्ता, सलाद)', 'Nakasarang kamao = mga 1 tasa (kanin, pasta, salad)', 'قبضة اليد = حوالي كوب (أرز، باستا، سلطة)'],
+  ['cup', '1 cup = 240 ml. Use a measuring cup for soup and rice.', '1 कप = 240 मि.ली.। सूप और चावल नाप वाले कप से नापें।', '1 tasa = 240 ml. Gumamit ng panukat na tasa para sa soup at kanin.', 'الكوب = 240 مل. استخدم كوب القياس للشوربة والأرز.'],
+  ['spoon', '1 tbsp = 15 ml (big spoon), 1 tsp = 5 ml (small spoon)', '1 बड़ा चम्मच = 15 मि.ली., 1 छोटा चम्मच = 5 मि.ली.', '1 kutsara = 15 ml (malaking kutsara), 1 kutsarita = 5 ml (maliit na kutsara)', 'ملعقة كبيرة = 15 مل، ملعقة صغيرة = 5 مل'],
+  ['piece', '1 handful = what fits in one open hand', '1 मुट्ठी भर = एक खुले हाथ में जितना आए', '1 dakot = ang kasya sa isang bukas na palad', 'الحفنة = ما يملأ كف اليد المفتوحة'],
+  ['plate', 'Fill half the plate with salad and vegetables', 'आधी प्लेट सलाद और सब्ज़ियों से भरें', 'Punuin ng salad at gulay ang kalahati ng plato', 'املأ نصف الطبق بالسلطة والخضار']];
+const measHTML = () => `<ul class="ing">${MEAS.map(p => `<li><svg class="i"><use href="#p-${p[0]}"/></svg><span>${esc(L(p.slice(1)))}</span></li>`).join('')}</ul>`;
+function openMeasures() { sheet = { t: 'meas' }; showOv('#sheet', sheetHead('m-peek', 'p-cup', L(T.measures), '') + `<div class="pb m-peek">${measHTML()}</div>`); }
+const langButtons = () => `<div class="langs">${LANGS.map(l => `<button class="lb" data-act="setlang" data-k="${l}" aria-pressed="${S.lng === l}" lang="${l === 'tl' ? 'fil' : l}"${l === 'ar' ? ' dir="rtl"' : ''}><b>${LNAME[l]}</b><small>${{ en: 'English', hi: 'Hindi', tl: 'Filipino', ar: 'Arabic' }[l]}</small></button>`).join('')}</div>`;
+function openLang() { sheet = { t: 'lang' }; showOv('#sheet', sheetHead('m-peek', 'u-lang', ['Language', 'भाषा', 'Wika', 'اللغة'].map(x => '\u2068' + x + '\u2069').join(' / '), '') + `<div class="pb m-peek">${langButtons()}</div>`); }
+
+// ---------- overlays
+function showOv(sel, html) {
+  const ov = $(sel), panel = ov.firstElementChild, wasOpen = !ov.hidden, top = panel.scrollTop;
+  if (!wasOpen) lastFocus = document.activeElement;
+  panel.innerHTML = html; ov.hidden = false; document.body.style.overflow = 'hidden';
+  panel.scrollTop = wasOpen && sheet && sheet.keep ? top : 0;
+  if (!wasOpen) { const x = panel.querySelector('.x'); if (x) x.focus({ preventScroll: true }); }
+}
+function closeOv(sel) {
+  $(sel).hidden = true;
+  if ($('#sheet').hidden && $('#cook').hidden) { document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+  if (sel === '#sheet') sheet = null;
+  if (sel === '#cook') { CK = null; document.body.classList.remove('cooking'); try { speechSynthesis.cancel(); } catch (e) {} }
+}
+function refreshSheet() {
+  if (!sheet) return; const s = sheet; s.keep = true;
+  if (s.t === 'rec') openRec(s.m, s.k); else if (s.t === 'peek') { sheet = s.back ? { t: 'rec', m: s.back.m, k: s.back.k } : null; openPeek(s.id); } else if (s.t === 'meas') openMeasures(); else if (s.t === 'lang') openLang();
+  if (sheet) sheet.keep = false;
+}
+
+// ---------- cook mode
+function openCook(id, f) { const m = sheet && sheet.m || 'peek'; CK = { id, f, i: 0, dir: 1, m }; lastFocus = document.activeElement; renderCook(); }
+function renderCook() {
+  const r = R[CK.id], n = r.st.length, s = r.st[CK.i];
+  const h = `<header class="sh m-${CK.m}"><button class="x" data-act="closecook" aria-label="${X('Close', 'बंद करें', 'Isara', 'إغلاق')}"><svg class="i"><use href="#u-x"/></svg></button><div style="flex:1"><h2>${esc(L(r.n))}</h2><div class="prog">${r.st.map((_, i) => `<i class="${i <= CK.i ? 'on' : ''}"></i>`).join('')}</div></div></header>
+    <div class="stage m-${CK.m}" id="stage"><div class="step${CK.dir < 0 ? ' back' : ''}"><p class="sn">${X(`Step ${CK.i + 1} of ${n}`, `स्टेप ${CK.i + 1} / ${n}`, `Hakbang ${CK.i + 1} sa ${n}`, `الخطوة ${CK.i + 1} من ${n}`)}</p><p class="se">${esc(L(s))}</p>
+    ${s[4] ? `<button class="tbig" data-act="timer" data-r="${CK.id}" data-i="${CK.i}"><svg class="i"><use href="#u-timer"/></svg>${X(`Start ${s[4]} min timer`, `${s[4]} मिनट का टाइमर शुरू करें`, `Simulan ang timer na ${s[4]} minuto`, `شغّل مؤقت ${s[4]} دقيقة`)}</button>` : ''}</div></div>
+    <details class="cing m-${CK.m}"><summary>${XT('ing')}</summary><ul>${r.ing.map(l => isHead(l) ? `<li><b>${esc(L(l))}</b></li>` : `<li>${esc(L(ingTxt(l, CK.f)))}</li>`).join('')}</ul></details>
+    <footer class="cbar"><button class="btn" data-act="cprev"${CK.i === 0 ? ' disabled' : ''}><svg class="i fx"><use href="#u-l"/></svg>${XT('back')}</button>
+    ${'speechSynthesis' in window ? `<button class="btn spk" data-act="speak" aria-label="${X('Read this step aloud', 'यह स्टेप सुनें', 'Basahin nang malakas', 'اقرأ هذه الخطوة بصوت عالٍ')}"><svg class="i"><use href="#u-speak"/></svg></button>` : ''}
+    <button class="btn pri" data-act="cnext">${CK.i === n - 1 ? XT('finish') : XT('next')}<svg class="i fx"><use href="#u-r"/></svg></button></footer>`;
+  const ov = $('#cook'); ov.firstElementChild.innerHTML = h; ov.hidden = false; document.body.style.overflow = 'hidden'; document.body.classList.add('cooking');
+  const st = $('#stage'); let x0 = null;
+  st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  st.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) stepBy((dx < 0) !== (S.lng === 'ar') ? 1 : -1); }, { passive: true });
+}
+function stepBy(d) {
+  if (!CK) return; const n = R[CK.id].st.length;
+  if (d > 0 && CK.i === n - 1) { burst($('#cook .cbar .pri')); closeOv('#cook'); toast(X('Well done! Recipe finished.', 'शाबाश! रेसिपी पूरी हुई।', 'Magaling! Tapos na ang recipe.', 'أحسنت! انتهت الوصفة.')); return; }
+  CK.i = Math.min(n - 1, Math.max(0, CK.i + d)); CK.dir = d; try { speechSynthesis.cancel(); } catch (e) {}
+  renderCook();
+}
+function speakStep() {
+  if (!CK) return; const s = R[CK.id].st[CK.i], lg = S.lng;
+  try {
+    const ss = window.speechSynthesis; ss.cancel();
+    const voices = ss.getVoices(), re = lg === 'hi' ? /^hi/i : lg === 'tl' ? /^(fil|tl)/i : lg === 'ar' ? /^ar/i : /^en/i, v = voices.find(x => re.test(x.lang));
+    let use = lg;
+    if (lg !== 'en' && voices.length && !v) { use = 'en'; toast(lg === 'hi' ? 'इस फ़ोन में हिंदी आवाज़ नहीं है, अंग्रेज़ी में पढ़ रहे हैं।' : lg === 'ar' ? 'لا يوجد صوت عربي في هذا الهاتف، ستتم القراءة بالإنجليزية.' : 'Walang boses na Tagalog sa phone na ito, babasahin sa English.'); }
+    const u = new SpeechSynthesisUtterance(s[LG[use]] || s[0]);
+    u.lang = use === 'hi' ? 'hi-IN' : use === 'tl' ? 'fil-PH' : use === 'ar' ? 'ar-SA' : 'en-IN'; if (use === lg && v) u.voice = v; u.rate = .9; ss.speak(u);
+  } catch (e) { toast(X('Reading aloud is not available here.', 'यहाँ पढ़कर सुनाना उपलब्ध नहीं है।', 'Hindi puwede ang pagbasa nang malakas dito.', 'القراءة بصوت عالٍ غير متاحة هنا.')); }
+}
+
+// ---------- timers
+let AC = null;
+function unlockAudio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} }
+function beep() {
+  try { if (AC) { const t = AC.currentTime; for (let i = 0; i < 4; i++) { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = i % 2 ? 660 : 880; o.connect(g); g.connect(AC.destination); g.gain.setValueAtTime(.0001, t + i * .35); g.gain.exponentialRampToValueAtTime(.35, t + i * .35 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .35 + .3); o.start(t + i * .35); o.stop(t + i * .35 + .32); } } } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) {}
+}
+const tLabel = t => t.n || [t.en, t.hi, t.en];
+function startTimer(id, i) {
+  unlockAudio(); const r = R[id], s = r.st[i];
+  S.timers.push({ id: Date.now().toString(36), n: [`${r.n[0]}, step ${i + 1}`, `${r.n[1]}, स्टेप ${i + 1}`, `${r.n[2]}, hakbang ${i + 1}`, `${r.n[3]}، الخطوة ${i + 1}`], end: Date.now() + s[4] * 60000 });
+  save(); renderDock(); toast(X(`Timer started: ${s[4]} minutes`, `टाइमर शुरू: ${s[4]} मिनट`, `Nagsimula ang timer: ${s[4]} minuto`, `بدأ المؤقت: ${s[4]} دقيقة`));
+}
+const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
+function renderDock() {
+  const now = Date.now();
+  $('#dock').innerHTML = S.timers.map(t => { const left = t.end - now, up = left <= 0;
+    return `<div class="tmr${up ? ' ring' : ''}" data-id="${esc(t.id)}"><svg class="i"><use href="#u-timer"/></svg><div class="tl2">${esc(L(tLabel(t)))}</div><b>${up ? X('Done!', 'हो गया!', 'Tapos na!', 'انتهى!') : mmss(left)}</b><button data-act="stoptimer" data-id="${esc(t.id)}" aria-label="${X('Stop timer', 'टाइमर बंद करें', 'Ihinto ang timer', 'إيقاف المؤقت')}"><svg class="i"><use href="#u-x"/></svg></button></div>`; }).join('');
+}
+const tickTimers = setInterval(() => {
+  if (!S.timers.length) return; const now = Date.now(); let rang = false;
+  for (const t of S.timers) if (!t.rang && now >= t.end) { t.rang = 1; rang = true; beep(); toast(`${L(['Time is up', 'समय हो गया', 'Oras na', 'انتهى الوقت'])}: ${L(tLabel(t))}`, true); }
+  if (rang) { save(); renderDock(); return; }
+  for (const el of $$('#dock .tmr')) { const t = S.timers.find(x => x.id === el.dataset.id); if (t && !t.rang) el.querySelector('b').textContent = mmss(t.end - now); }
+}, 1000);
+
+// ---------- 30 days
+function renderDays() {
+  const rd = ramadanDay();
+  let h = `<p class="intro">${X('Tap a day to choose its dishes. A dot means dishes are chosen; green means everything chosen is done.', 'व्यंजन चुनने के लिए दिन पर टैप करें। बिंदु का मतलब व्यंजन चुने गए हैं; हरा मतलब सब बन गया।', 'I-tap ang araw para piliin ang mga ulam. May tuldok kapag napili na; berde kapag tapos na lahat.', 'اضغط على يوم لاختيار أطباقه. النقطة تعني أن الأطباق مختارة، والأخضر يعني أن كل ما اختير تم تحضيره.')}</p><div class="grid">`;
+  for (const D of DAYS) {
+    const n = D.d, p = pickOf(n), all = p && p.size && [...p].every(k => S.done[n + ':' + k]), main = R[D.dinner.items[0].r];
+    if ((n - 1) % 7 === 0) h += `<h2 class="wk">${X(`Week ${Math.ceil(n / 7)}`, `हफ़्ता ${Math.ceil(n / 7)}`, `Linggo ${Math.ceil(n / 7)}`, `الأسبوع ${Math.ceil(n / 7)}`)}</h2>`;
+    h += `<button class="tile${n === rd ? ' today' : ''}${n === dayN ? ' sel' : ''}${p ? ' pl' : ''}${all ? ' all' : ''}" data-act="goday" data-n="${n}"><span class="tn">${n}</span><small>${esc(fmtL(dayDate(n), { weekday: 'short', day: 'numeric', month: 'short' }, LOC[S.lng]))}</small><svg class="ico"><use href="#f-${main.ic}"/></svg><span class="td">${esc(L(main.n))}</span>${all ? `<span class="st">${X('Done', 'पूरा', 'Tapos', 'تم')}</span>` : p ? `<span class="st">${X(`${p.size} chosen`, `${p.size} चुने`, `${p.size} napili`, `${p.size} مختارة`)}</span>` : ''}</button>`;
+  }
+  $('#view').innerHTML = h + '</div>';
+}
+
+// ---------- WhatsApp: click-to-chat links; the person still presses send in WhatsApp
+const WA_MAX = 7500; // encoded characters per link: the whole link stays under 8,000, which phones and browsers all accept
+const waNum = v => { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.length === 8) d = '968' + d; return d; };
+const waHref = t => `https://wa.me/${S.wa || ''}?text=${encodeURIComponent(t)}`;
+// the phone's own share menu takes any length, where the page is allowed to use it
+const canShare = () => typeof navigator.share === 'function' && !(document.featurePolicy && !document.featurePolicy.allowsFeature('web-share'));
+const waBtn = (href, label, cls = '') => `<a class="btn wa${cls}" href="${esc(href)}" target="_blank" rel="noopener"><svg class="i"><use href="#u-chat"/></svg><span>${label}</span></a>`;
+// messages can go out in another language than the app (set in Settings)
+function inLang(fn) { const cur = S.lng, w = LANGS.includes(S.wl) ? S.wl : cur; if (w === cur) return fn(); S.lng = w; try { return fn(); } finally { S.lng = cur; } }
+function menuText(n) {
+  const D = DAYS[n - 1], pick = pickOf(n); if (!D || !pick) return '';
+  const t = times(n), all = choices(n).filter(c => pick.has(c.k)), sep = S.lng === 'ar' ? '، ' : ', ';
+  const su = [tm(t.suh), tm(t.fajr)], di = tm(t.dinner);
+  const W = { suhoor: [`${su[0][0]} to ${su[1][0]}`, `${su[0][1]} से ${su[1][1]} तक`, `${su[0][2]} hanggang ${su[1][2]}`, `من ${su[0][3]} إلى ${su[1][3]}`], iftar: tm(t.iftar), dinner: [`about ${di[0]}`, `लगभग ${di[1]}`, `mga ${di[2]}`, `حوالي ${di[3]}`] };
+  const out = [`*${L(T.brand)}: ${L(T.day)} ${n}${sep}${fmtL(dayDate(n), LONG, LOC[S.lng])}*`];
+  let kc = 0;
+  for (const m of MEALS) {
+    const cs = all.filter(c => c.m === m); if (!cs.length) continue;
+    kc += D[m].kcal;
+    out.push('', `*${L(T[m])}*${W[m] ? ` (${L(W[m])})` : ''}`);
+    for (const c of cs) {
+      const f = cardInfo(n, c);
+      let line = c.kind === 'x' && m !== 'snack' ? `${L(T.side)}: ${L(f.sub)}` : L(f.n);
+      if (c.kind === 'rec' && isLeft(n, c.it)) line += ` (${L(['leftover from yesterday', 'कल का बचा हुआ', 'tira kahapon', 'من بقايا الأمس'])})`;
+      out.push(`- ${line}`);
+    }
+  }
+  out.push('', L([`Calorie plan: ${fmtN(kc)} kcal a person for these meals.`, `डाइट प्लान: इन खानों में हर व्यक्ति ${fmtN(kc)} कैलोरी।`, `Calorie plan: ${fmtN(kc)} kcal bawat tao sa mga pagkaing ito.`, `خطة السعرات: ${fmtN(kc)} سعرة للشخص في هذه الوجبات.`]));
+  return out.join('\n');
+}
+
+// ---------- shopping
+const AISLES = [['m', 'f-chicken', 'Meat, chicken and fish', 'मांस, चिकन और मछली', 'Karne, manok at isda', 'اللحوم والدجاج والسمك'], ['v', 'f-veg', 'Vegetables and herbs', 'सब्ज़ियाँ और हरी पत्तियाँ', 'Gulay at herbs', 'الخضار والأعشاب'], ['f', 'f-dates', 'Fruit and dates', 'फल और खजूर', 'Prutas at dates', 'الفواكه والتمر'],
+  ['d', 'f-egg', 'Dairy and eggs', 'दूध, दही और अंडे', 'Gatas, keso, yogurt at itlog', 'الألبان والبيض'], ['g', 'f-bread', 'Rice, grains and bread', 'चावल, अनाज और ब्रेड', 'Bigas, butil at tinapay', 'الأرز والحبوب والخبز'], ['b', 'f-cereal', 'Beans and lentils', 'दालें और बीन्स', 'Beans at lentils', 'البقوليات والعدس'],
+  ['n', 'f-snack', 'Nuts and seeds', 'मेवे और बीज', 'Nuts at buto', 'المكسرات والبذور'], ['p', 'f-jar', 'Oils, sauces and cans', 'तेल, सॉस और डिब्बाबंद', 'Mantika, sarsa at de-lata', 'الزيوت والصلصات والمعلبات'], ['x', 'f-glass', 'Treats', 'मिठाई', 'Matamis', 'الحلويات'],
+  ['s', 'f-soup', 'Spices: check what you have', 'मसाले: देख लें घर में कितना है', 'Pampalasa: tingnan kung ano pa ang meron', 'البهارات: تأكد مما لديك']];
+const VOL = { tsp: 5, tbsp: 15, cup: 240, ml: 1, l: 1000, pinch: .3 }, WT = { g: 1, kg: 1000 };
+const BUY = { onion: ['pc', { cup: 1 }], carrot: ['pc', { cup: 2, g: 1 / 75 }], celery: ['stalk', { cup: 2, g: 1 / 40, tbsp: 1 / 8 }], potato: ['pc', { cup: 1 }], zucchini: ['pc', { cup: .5, kg: 1000 / 150 }],
+  eggplant: ['pc', { g: 1 / 450 }], bell_pepper: ['pc', { cup: 1 }], leek: ['pc', { cup: 2 / 3 }], green_onion: ['pc', { tbsp: 1 / 8, bunch: 8 }], cauliflower: ['pc', { cup: 1 / 6 }],
+  mushroom: ['g', { pc: 20, cup: 70 }], shiitake: ['g', { cup: 70 }], spinach: ['g', { cup: 30, handful: 30 }], arugula: ['g', { cup: 20 }], lettuce: ['g', { handful: 30, cup: 30 }],
+  salad_mix: ['g', { cup: 50 }], cabbage: ['g', { cup: 90 }], broccoli: ['g', { cup: 90 }], green_beans: ['g', { cup: 110 }], peas: ['g', { cup: 140 }], peas_carrots: ['g', { handful: 70 }],
+  corn: ['g', { cup: 165 }], brussels: ['g', { cup: 90 }], celery_root: ['g', { cup: 150 }], parsley: ['bunch', { cup: .5, handful: .25, tbsp: 1 / 32 }], cilantro: ['bunch', { cup: .5, handful: .25, tbsp: 1 / 32 }],
+  mint: ['bunch', { cup: .5, handful: .25 }], basil: ['bunch', { cup: .5 }], ginger: ['cm', { tbsp: 2.5, tsp: 1 }], banana: ['pc', { cup: 2 / 3 }],
+  strawberry: ['g', { cup: 150 }], blueberry: ['g', { cup: 150 }], cherry: ['g', { cup: 150 }], watermelon: ['g', { cup: 150 }], cantaloupe: ['g', { cup: 160 }], grapes: ['g', { cup: 150 }],
+  raisins: ['g', { cup: 145, tbsp: 9 }], yogurt: ['g', { cup: 245 }], greek_yogurt: ['g', { cup: 245 }],
+  cottage: ['g', { cup: 225 }], cheese: ['g', { cup: 110 }], mozzarella: ['g', { cup: 110 }], parmesan: ['g', { cup: 100 }], cream_cheese: ['g', { tbsp: 15 }], sour_cream: ['g', { cup: 240 }],
+  butter: ['g', { tbsp: 14 }], margarine: ['g', { tbsp: 14 }], ghee: ['g', { tbsp: 13 }], oats: ['g', { cup: 90, tbsp: 6 }], brown_rice: ['g', { cup: 190 }], rice: ['g', { cup: 190 }],
+  brown_basmati: ['g', { cup: 190 }], bulgur: ['g', { cup: 140 }], barley: ['g', { cup: 200 }], orzo: ['g', { cup: 170 }], pasta: ['g', { cup: 100 }], flour: ['g', { cup: 125, tbsp: 8 }],
+  atta: ['g', { cup: 120 }], almond_flour: ['g', { cup: 100 }], cereal: ['g', { cup: 35 }], barley_cereal: ['g', { cup: 60 }], bran: ['g', { cup: 60 }], popcorn: ['g', { cup: 8 }], corn_starch: ['g', { tbsp: 8, tsp: 2.7 }],
+  red_lentils: ['g', { cup: 190 }], brown_lentils: ['g', { cup: 190 }], green_lentils: ['g', { cup: 190 }], lentils: ['g', { cup: 190 }], chickpeas: ['can', { cup: 2 / 3 }], kidney_beans: ['can', { cup: 2 / 3 }],
+  white_beans: ['can', { cup: 2 / 3 }], black_beans: ['can', { cup: 2 / 3 }], fava: ['can', { cup: 1 / 1.75 }], hummus: ['g', { tbsp: 15, cup: 240 }], almonds: ['g', { pc: 1.2, cup: 140 }],
+  almonds_sliv: ['g', { cup: 90, tbsp: 6, tsp: 2 }], walnuts: ['g', { pc: 2, cup: 100 }], cashews: ['g', { pc: 1.5, cup: 130 }], pine_nuts: ['g', { cup: 135, tbsp: 8.5 }], chia: ['g', { tbsp: 12 }],
+  flax: ['g', { tbsp: 7 }], sunflower: ['g', { tsp: 3 }], peanut_butter: ['g', { tbsp: 16 }], tahini: ['g', { cup: 240 }], crushed_tomato: ['g', { cup: 240, tbsp: 15 }], pasta_sauce: ['g', { cup: 250 }],
+  tomato_paste: ['g', { tbsp: 16 }], tamarind: ['g', { cup: 240 }], salsa: ['g', { tbsp: 15, cup: 240 }], miso: ['g', { tbsp: 17, tsp: 6 }], harissa: ['g', { tsp: 5 }], mustard: ['g', { tbsp: 15 }],
+  chutney: ['g', { tbsp: 15 }], mint_chutney: ['g', { tbsp: 15 }], capers: ['g', { tbsp: 9 }], kalamata: ['g', { cup: 135 }], coconut_milk: ['can', { cup: .6 }], tofu: ['g', {}] };
+function addAmt(acc, k, u, amt) {
+  if (k === 'lemon_juice') { k = 'lemon'; amt = amt * (VOL[u] || 0) / 40; u = 'pc'; }
+  else if (k === 'brown_rice_cooked') { k = 'brown_rice'; amt = amt / 3; }
+  let unit = u, val = amt;
+  const it = I[k], b = BUY[k];
+  if (it.a === 's' && VOL[u]) { val = amt * VOL[u]; unit = 'sp'; }
+  else if (b && u !== b[0]) {
+    if (b[1][u] != null) { val = amt * b[1][u]; unit = b[0]; }
+    else if (b[0] === 'g' && WT[u]) { val = amt * WT[u]; unit = 'g'; }
+    else if (VOL[u]) { val = amt * VOL[u]; unit = 'ml'; } else if (WT[u]) { val = amt * WT[u]; unit = 'g'; }
+  } else if (!b) { if (VOL[u]) { val = amt * VOL[u]; unit = 'ml'; } else if (WT[u]) { val = amt * WT[u]; unit = 'g'; } }
+  const e = acc.get(k) || {}; e[unit] = (e[unit] || 0) + val; acc.set(k, e);
+}
+function collect(a, b) {
+  const acc = new Map(), taste = new Set(), open = [];
+  const add = (l, f) => { const [q, u, k] = l, it = I[k]; if (!it || it.a === '-') return; if (q == null) { taste.add(k); return; } if (f > 0) addAmt(acc, k, u, q * f); };
+  const addRec = (id, f) => { if (f > 0) for (const l of R[id].ing) if (!isHead(l)) add(l, f); };
+  for (let n = a; n <= b; n++) {
+    const D = DAYS[n - 1], p = pickOf(n); if (!p) open.push(n);
+    for (const c of choices(n)) {
+      if (p && !p.has(c.k)) continue;
+      const P = ppl(c.m);
+      if (c.kind === 'rec') addRec(c.r, fac(n, c.it, P));
+      else if (c.kind === 'soup') addRec(c.r, soupFac(c.r, P, D.iftar.cups));
+      else if (c.kind === 'dates') add([2, 'pc', 'dates'], P);
+      else c.lines.forEach(l => add(l, P));
+    }
+  }
+  return { acc, taste, open };
+}
+const r1 = x => String(Math.round(x * 10) / 10);
+function buyTxt(k, unit, v) {
+  const c = Math.max(1, Math.ceil(v - .05));
+  switch (unit) {
+    case 'g': { if (v >= 1000) { const x = r1(v / 1000); return [`${x} kg`, `${x} किलो`, `${x} kg`, `${x} كغ`]; } const n = v >= 100 ? Math.round(v / 10) * 10 : Math.max(5, Math.round(v / 5) * 5); return [`${n} g`, `${n} ग्राम`, `${n} g`, `${n} غ`]; }
+    case 'ml': { if (v >= 1000) { const x = r1(v / 1000); return [`${x} L`, `${x} लीटर`, `${x} L`, `${x} لتر`]; } const n = Math.max(10, Math.round(v / 10) * 10); return [`${n} ml`, `${n} मि.ली.`, `${n} ml`, `${n} مل`]; }
+    case 'sp': { if (v >= 240) { const x = frac(v / 240); return [`${x} cups`, `${x} कप`, `${x} tasa`, `${x} كوب`]; } if (v >= 15) { const x = frac(v / 15); return [`${x} tbsp`, `${x} बड़े चम्मच`, `${x} kutsara`, `${x} ملعقة كبيرة`]; } const x = frac(Math.max(v, .6) / 5); return [`${x} tsp`, `${x} छोटा चम्मच`, `${x} kutsarita`, `${x} ملعقة صغيرة`]; }
+    case 'pc': { if (k === 'egg') { const t = frac(c / 30); return [`${c} (${t} trays of 30)`, `${c} (${t} ट्रे, 30 वाली)`, `${c} (${t} tray na tig-30)`, `${c} (${t} طبق من 30 بيضة)`]; } if (k === 'dates') { const x = r1(c * .008); return [`${c} (about ${x} kg)`, `${c} (लगभग ${x} किलो)`, `${c} (mga ${x} kg)`, `${c} (حوالي ${x} كغ)`]; } return [String(c), String(c), String(c)]; }
+    case 'clove': { const hd = Math.ceil(c / 10); return [`${c} cloves (about ${hd} heads)`, `${c} कलियाँ (लगभग ${hd} गाँठ)`, `${c} butil (mga ${hd} ulo)`, `${c} فص (حوالي ${hd} رأس)`]; }
+    default: { const uu = U[unit] || U['']; return [`${c} ${c === 1 ? uu[0] : uu[1]}`.trim(), `${c} ${c === 1 ? uu[2] : uu[3]}`.trim(), `${c} ${uu[4]}`.trim(), `${c} ${uu[5] || ''}`.trim()]; }
+  }
+}
+const spans = ns => { const out = []; for (let i = 0; i < ns.length; i++) { let j = i; while (j + 1 < ns.length && ns[j + 1] === ns[j] + 1) j++; out.push(j > i ? `${ns[i]}–${ns[j]}` : String(ns[i])); i = j; } return out.join(', '); };
+function rangeOf(key) { if (key === 'today') return [dayN, dayN]; if (key === 'tomorrow') return [clampDay(dayN + 1), clampDay(dayN + 1)]; const [a, b] = key.split('-').map(Number); return [a, b]; }
+let shopCache = null;
+function renderShop() {
+  if (!shopKey) { const rd = ramadanDay(), ref = rd >= 1 && rd <= 30 ? rd : dayN; shopKey = ref <= 7 ? '1-7' : ref <= 14 ? '8-14' : ref <= 21 ? '15-21' : '22-30'; }
+  const [a, b] = rangeOf(shopKey), { acc, taste, open } = collect(a, b), ds = `${a}${b > a ? '–' + b : ''}`;
+  const chips = [['today', ...T.today], ['tomorrow', 'Tomorrow', 'कल', 'Bukas', 'غدًا'], ...['1-7', '8-14', '15-21', '22-30'].map(r => { const x = r.replace('-', '–'); return [r, `Days ${x}`, `दिन ${x}`, `Araw ${x}`, `الأيام ${x}`]; })];
+  const cover = !open.length ? ['Only the dishes you chose are on this list.', 'इस सूची में सिर्फ़ चुने गए व्यंजन हैं।', 'Ang mga napiling ulam lang ang nasa listahan.', 'هذه القائمة فيها الأطباق التي اخترتها فقط.']
+    : open.length === b - a + 1 ? ['No dishes are chosen for these days yet, so the whole menu is on the list.', 'इन दिनों के व्यंजन अभी नहीं चुने गए, इसलिए पूरा मेन्यू सूची में है।', 'Wala pang napiling ulam sa mga araw na ito, kaya buong menu ang nasa listahan.', 'لم تُختر أطباق لهذه الأيام بعد، لذلك القائمة تشمل كل الأطباق.']
+    : [open.length > 1 ? `Days ${spans(open)} have no dishes chosen yet, so their whole menu is included.` : `Day ${open[0]} has no dishes chosen yet, so its whole menu is included.`, `दिन ${spans(open)} के व्यंजन अभी नहीं चुने गए, इसलिए उनका पूरा मेन्यू शामिल है।`, `Wala pang napili sa araw ${spans(open)}, kaya kasama ang buong menu nito.`, `${open.length > 1 ? 'الأيام' : 'اليوم'} ${spans(open).replace(/, /g, '، ')}: لم تُختر الأطباق بعد، لذلك أُضيفت كل أطباقها إلى القائمة.`];
+  let h = `<div class="chips" role="group" aria-label="${X('Days', 'दिन', 'Mga araw', 'الأيام')}">${chips.map(c => `<button class="pill" data-act="range" data-k="${c[0]}" aria-pressed="${c[0] === shopKey}">${esc(L(c.slice(1)))}</button>`).join('')}</div>`, body = '';
+  h += `<section class="shopc"><p>${X(`Days ${ds}: ${S.ppl.d} people at iftar and dinner, ${S.ppl.s} at suhoor, ${S.ppl.p} on the calorie plan for the evening snack. Amounts are rounded up for buying.`, `दिन ${ds}: इफ़्तार और खाने पर ${S.ppl.d} लोग, सहरी में ${S.ppl.s}, शाम के स्नैक के लिए डाइट पर ${S.ppl.p}। मात्रा ख़रीदने के लिए ऊपर की ओर गोल की गई है।`, `Araw ${ds}: ${S.ppl.d} tao sa iftar at hapunan, ${S.ppl.s} sa suhoor, ${S.ppl.p} naka-diet para sa meryenda sa gabi. Tinaasan na ang dami para sa pamimili.`, `الأيام ${ds}: ${ppA(S.ppl.d)} على الإفطار والعشاء، و${ppA(S.ppl.s)} على السحور، و${ppA(S.ppl.p)} في خطة السعرات (الوجبة الخفيفة المسائية). الكميات مقرّبة للأعلى للشراء.`)}</p><p>${esc(L(cover))}</p>`;
+  const lines = [], pantry = [...taste].filter(k => !acc.has(k));
+  for (const [code, ic, ...title] of AISLES) {
+    const items = [...acc].filter(([k]) => I[k].a === code).sort((x, y) => L(nameOf(x[0])).localeCompare(L(nameOf(y[0]))));
+    const extra = code === 's' ? pantry : [];
+    if (!items.length && !extra.length) continue;
+    const rows = items.map(([k, e]) => [k, Object.entries(e).filter(([, v]) => v > 0.001).map(([u, v]) => buyTxt(k, u, v))]);
+    if (rows.length) lines.push([title, rows]);
+    body += `<section class="aisle a-${code}"><h3><span class="ai"><svg class="ico"><use href="#${ic}"/></svg></span>${esc(L(title))}</h3>${rows.map(([k, amts]) => {
+      const key = `${shopKey}:${k}`, on = !!S.shop[key];
+      return `<div class="si${on ? ' got' : ''}"><button class="tk" data-act="stick" data-k="${esc(key)}" aria-pressed="${on}" aria-label="${X('Bought', 'ख़रीद लिया', 'Nabili na', 'تم الشراء')}"><svg class="i"><use href="#u-check"/></svg></button><span class="nm">${esc(L(nameOf(k)))}</span><span class="amt">${esc(amts.map(x => L(x)).join(' + '))}</span></div>`; }).join('')}
+      ${extra.length ? `<p class="pantry">${X('Also have at home: ', 'घर में यह भी रखें: ', 'Siguraduhing meron din sa bahay: ', 'تأكد من وجود هذه في البيت: ')}${esc(extra.map(k => L(nameOf(k))).join(', '))}</p>` : ''}</section>`;
+  }
+  if (!lines.length && !pantry.length) body += `<p class="intro">${X('Nothing to buy for these days.', 'इन दिनों के लिए कुछ ख़रीदना नहीं है।', 'Walang bibilhin para sa mga araw na ito.', 'لا يوجد ما تشتريه لهذه الأيام.')}</p>`;
+  shopCache = { ds, lines, pantry };
+  const parts = lines.length ? shopParts() : [];
+  if (parts.length) {
+    h += `<div class="row"><button class="btn" data-act="copy"><svg class="i"><use href="#u-copy"/></svg>${XT('copy')}</button>${parts.length === 1 ? waBtn(waHref(parts[0]), XT('waSend')) : ''}</div>`;
+    if (parts.length > 1) h += `<p>${X('The list is long, so it goes in parts. Tap each part, then press send in WhatsApp.', 'सूची लंबी है, इसलिए हिस्सों में जाएगी। हर हिस्से पर टैप करें, फिर WhatsApp में भेजें दबाएँ।', 'Mahaba ang listahan kaya hinati ito. I-tap ang bawat bahagi, saka pindutin ang send sa WhatsApp.', 'القائمة طويلة، لذلك تُرسل على أجزاء. اضغط على كل جزء، ثم اضغط إرسال في واتساب.')}</p><div class="parts">${parts.map((p, i) => waBtn(waHref(p), X(`Send part ${i + 1} of ${parts.length} on WhatsApp`, `भाग ${i + 1} / ${parts.length} WhatsApp पर भेजें`, `Ipadala ang bahagi ${i + 1} sa ${parts.length} sa WhatsApp`, `أرسل الجزء ${i + 1} من ${parts.length} على واتساب`))).join('')}${canShare() ? `<button class="btn" data-act="share"><svg class="i"><use href="#u-chat"/></svg>${X('Whole list in one message (pick WhatsApp)', 'पूरी सूची एक संदेश में (WhatsApp चुनें)', 'Buong listahan sa isang mensahe (piliin ang WhatsApp)', 'القائمة كاملة في رسالة واحدة (اختر واتساب)')}</button>` : ''}</div>`;
+  }
+  $('#view').innerHTML = h + '</section>' + body;
+}
+function shopParts(lim = WA_MAX) {
+  return inLang(() => {
+    const c = shopCache, ar = S.lng === 'ar', enc = a => encodeURIComponent(a.join('\n')).length;
+    const head = (i, k) => `*${L(T.brand)}: ${L(['shopping, days', 'ख़रीदारी, दिन', 'pamimili, araw', 'المشتريات، الأيام'])} ${c.ds}*${k > 1 ? ` (${i}/${k})` : ''}`, H = head(99, 99);
+    const parts = []; let cur = [], at = null;
+    const put = (title, line) => {
+      let add = at === title ? [line] : ['', title, line].filter(x => x !== null);
+      if (cur.length && enc([H, ...cur, ...add]) > lim) { parts.push(cur); cur = []; at = null; add = ['', title, line].filter(x => x !== null); }
+      cur.push(...add); at = title;
+    };
+    for (const [title, rows] of c.lines) for (const [k, amts] of rows) put(`*${L(title)}*`, `- ${L(nameOf(k))}: ${amts.map(x => L(x)).join(' + ')}`);
+    if (c.pantry.length) put(null, L(['Also have at home: ', 'घर में यह भी रखें: ', 'Siguraduhing meron din sa bahay: ', 'تأكد من وجود هذه في البيت: ']) + c.pantry.map(k => L(nameOf(k))).join(ar ? '، ' : ', '));
+    if (cur.length) parts.push(cur);
+    return parts.map((p, i) => [head(i + 1, parts.length), ...p].join('\n'));
+  });
+}
+const shopText = () => shopParts(Infinity)[0] || '';
+
+// ---------- settings
+const stepper = k => `<div class="stp"><button data-act="ppl" data-k="${k}" data-d="-1" aria-label="${X('Fewer', 'कम', 'Bawasan', 'أقل')}"><svg class="i"><use href="#u-minus"/></svg></button><output>${S.ppl[k]}</output><button data-act="ppl" data-k="${k}" data-d="1" aria-label="${X('More', 'ज़्यादा', 'Dagdagan', 'أكثر')}"><svg class="i"><use href="#u-plus"/></svg></button></div>`;
+const numStep = (k, st) => { const v = Number(S.pt[k]) || 0, sg = (k === 'fa' || k === 'ma') && v > 0 ? '+' : ''; return `<div class="stp"><button data-act="pt" data-k="${k}" data-d="${-st}" aria-label="${X('Less', 'कम', 'Bawasan', 'أقل')}"><svg class="i"><use href="#u-minus"/></svg></button><output>${sg}${v}</output><button data-act="pt" data-k="${k}" data-d="${st}" aria-label="${X('More', 'ज़्यादा', 'Dagdagan', 'أكثر')}"><svg class="i"><use href="#u-plus"/></svg></button></div>`; };
+function renderSetup() {
+  const ck = CITIES[S.pt.city] ? S.pt.city : 'muscat';
+  $('#view').innerHTML = `<h2 class="h2s">${XT('lang')}</h2>${langButtons()}
+  <h2 class="h2s">${XT('times')}</h2><section class="set">
+    <div class="r"><label for="city">${X('City', 'शहर', 'Lungsod', 'المدينة')}</label><select id="city">${Object.entries(CITIES).map(([k, v]) => `<option value="${k}"${k === ck ? ' selected' : ''}>${esc(S.lng === 'hi' ? v[1] : S.lng === 'ar' ? v[5] : v[0])}</option>`).join('')}</select></div>
+    <div class="r"><span>${X('Suhoor starts this many minutes before the Fajr adhan', 'सहरी फ़ज्र की अज़ान से इतने मिनट पहले शुरू', 'Ilang minuto bago ang adhan ng Fajr magsisimula ang suhoor', 'يبدأ السحور قبل أذان الفجر بهذا العدد من الدقائق')}</span>${numStep('lead', 5)}</div>
+    <div class="r"><span>${X('Dinner, minutes after iftar (after Maghrib and Isha prayers)', 'इफ़्तार के इतने मिनट बाद खाना (मग़रिब और इशा के बाद)', 'Hapunan, ilang minuto pagkatapos ng iftar (pagkatapos ng Maghrib at Isha)', 'العشاء: كم دقيقة بعد الإفطار (بعد صلاتي المغرب والعشاء)')}</span>${numStep('din', 5)}</div>
+    <div class="r"><span>${X('Fajr adhan: move by minutes', 'फ़ज्र की अज़ान: मिनट आगे-पीछे करें', 'Adhan ng Fajr: iusog nang ilang minuto', 'أذان الفجر: تعديل بالدقائق')}</span>${numStep('fa', 1)}</div>
+    <div class="r"><span>${X('Maghrib (iftar): move by minutes', 'मग़रिब (इफ़्तार): मिनट आगे-पीछे करें', 'Maghrib (iftar): iusog nang ilang minuto', 'المغرب (الإفطار): تعديل بالدقائق')}</span>${numStep('ma', 1)}</div></section>
+  <p class="hint">${X("Ja'fari method (Fajr 16°, Maghrib 4°, the Leva Institute, Qum method). Times are worked out from the sun and can differ from your mosque by a minute or two, so always follow the local adhan and use the minutes above to match it.", 'जाफ़री तरीका (फ़ज्र 16°, मग़रिब 4°, लेवा इंस्टीट्यूट, क़ुम)। समय सूरज की स्थिति से निकाला गया है और मस्जिद से 1–2 मिनट अलग हो सकता है, इसलिए हमेशा स्थानीय अज़ान मानें और ऊपर के मिनट से मिला लें।', "Paraang Ja'fari (Fajr 16°, Maghrib 4°, Leva Institute, Qum). Kinalkula ang oras mula sa posisyon ng araw at puwedeng mag-iba nang 1–2 minuto sa inyong mosque, kaya laging sundin ang lokal na adhan at itugma gamit ang minuto sa itaas.", 'الطريقة الجعفرية (الفجر 16°، المغرب 4°، طريقة معهد ليفا في قم). المواعيد محسوبة من موقع الشمس وقد تختلف عن مسجدكم بدقيقة أو دقيقتين، لذا اتبع دائمًا الأذان المحلي واستخدم الدقائق أعلاه لمطابقته.')}</p>
+  <h2 class="h2s">${X('Household', 'घर', 'Sambahayan', 'أهل البيت')}</h2><section class="set">
+    <div class="r"><span>${X('People at iftar and dinner', 'इफ़्तार और रात के खाने पर लोग', 'Tao sa iftar at hapunan', 'عدد الأشخاص على الإفطار والعشاء')}</span>${stepper('d')}</div>
+    <div class="r"><span>${X('People at suhoor', 'सहरी में लोग', 'Tao sa suhoor', 'عدد الأشخاص على السحور')}</span>${stepper('s')}</div>
+    <div class="r"><span>${X('People on the calorie plan (they get the evening snack)', 'डाइट वाले लोग (शाम का स्नैक इन्हीं के लिए)', 'Mga naka-diet (sila ang may meryenda sa gabi)', 'عدد المتّبعين لخطة السعرات (لهم الوجبة الخفيفة المسائية)')}</span>${stepper('p')}</div>
+    <div class="r"><label for="start">${X('First day of Ramadan', 'रमज़ान का पहला दिन', 'Unang araw ng Ramadan', 'أول أيام رمضان')}</label><input type="date" id="start" value="${esc(S.start)}"></div></section>
+  <p class="hint">${X('Expected Monday 8 February 2027. Change it if your community starts on a different day.', 'उम्मीद: सोमवार 8 फ़रवरी 2027। अगर आपके यहाँ किसी और दिन शुरू हो तो बदल दें।', 'Inaasahan: Lunes, 8 Pebrero 2027. Palitan kung ibang araw magsisimula sa inyo.', 'المتوقع يوم الاثنين 8 فبراير 2027. غيّره إذا بدأ الصيام عندكم في يوم آخر.')}</p>
+  <h2 class="h2s">${X('WhatsApp', 'WhatsApp', 'WhatsApp', 'واتساب')}</h2><section class="set">
+    <div class="r"><label for="wa">${X('Send messages to this number', 'संदेश इस नंबर पर भेजें', 'Ipadala ang mensahe sa numerong ito', 'أرسل الرسائل إلى هذا الرقم')}</label><input type="tel" id="wa" inputmode="tel" autocomplete="off" dir="ltr" placeholder="968 9xxx xxxx" value="${esc(S.wa)}"></div>
+    <div class="r"><label for="wl">${X('Message language', 'संदेश की भाषा', 'Wika ng mensahe', 'لغة الرسالة')}</label><select id="wl"><option value="">${X('Same as the app', 'ऐप जैसी', 'Kapareho ng app', 'مثل لغة التطبيق')}</option>${LANGS.map(l => `<option value="${l}"${S.wl === l ? ' selected' : ''}>${esc(LNAME[l])}</option>`).join('')}</select></div></section>
+  <p class="hint">${X('Optional. With a number, WhatsApp opens that chat straight away; leave it empty to choose the contact each time. Omani numbers can be typed without 968.', 'ज़रूरी नहीं। नंबर हो तो WhatsApp सीधे उसी चैट में खुलेगा; ख़ाली छोड़ें तो हर बार संपर्क चुनें। ओमान के नंबर 968 के बिना लिख सकते हैं।', 'Opsyonal. Kapag may numero, diretsong bubukas ang chat na iyon sa WhatsApp; iwanang blangko para pumili ng contact tuwing magpapadala. Puwedeng i-type ang numerong Omani nang walang 968.', 'اختياري. مع الرقم يفتح واتساب المحادثة مباشرة؛ اتركه فارغًا لاختيار جهة الاتصال في كل مرة. يمكن كتابة الأرقام العُمانية بدون 968.')}</p>
+  <h2 class="h2s">${XT('measures')}</h2><section class="set m-peek">${measHTML()}</section>
+  <section class="set"><div class="r"><span>${X('Clear all ticks, chosen dishes and done marks', 'सारे टिक, चुने व्यंजन और "हो गया" हटाएँ', 'Burahin lahat ng tsek, napiling ulam at markang tapos', 'مسح كل العلامات والأطباق المختارة وعلامات الإنجاز')}</span><button class="btn" data-act="reset">${X('Clear', 'हटाएँ', 'Burahin', 'مسح')}</button></div></section>
+  <p class="credit">${X('Recipes, portions and calories come from your copy of the Ramadan Reset guidebook (Amanah Fitness), with the steps rewritten simply for home use. Please keep this link within your household.', 'रेसिपी, हिस्से और कैलोरी आपकी Ramadan Reset गाइडबुक (Amanah Fitness) से हैं; स्टेप घर के लिए आसान भाषा में लिखे गए हैं। कृपया यह लिंक घर के बाहर न भेजें।', 'Ang mga recipe, porsyon at calories ay mula sa inyong kopya ng Ramadan Reset guidebook (Amanah Fitness); pinasimple ang mga hakbang para sa bahay. Pakiusap, huwag ipasa ang link na ito sa labas ng bahay.', 'الوصفات والحصص والسعرات من نسختك من دليل Ramadan Reset ‏(Amanah Fitness)، مع إعادة كتابة الخطوات ببساطة للاستخدام المنزلي. يرجى إبقاء هذا الرابط داخل البيت.')}</p>`;
+}
+
+// ---------- shared bits
+let toastT;
+function toast(msg, alert) { const t = $('#toast'); t.textContent = msg; t.className = 'toast show' + (alert ? ' alert' : ''); clearTimeout(toastT); toastT = setTimeout(() => { t.className = 'toast'; }, alert ? 7000 : 2600); }
+function burst(el) {
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const b = el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, cols = ['#f5a400', '#c8102e', '#1c8a50', '#2457c5', '#0fa3b1'];
+  for (let i = 0; i < 18; i++) { const s = document.createElement('i'), a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 80;
+    s.className = 'cf'; s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.background = cols[i % 5]; s.style.borderRadius = i % 3 ? '50%' : '2px';
+    s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d - 40 + 'px'); document.body.appendChild(s); setTimeout(() => s.remove(), 1100); }
+}
+function render() { renderHead(); if (view === 'days') renderDays(); else if (view === 'shop') renderShop(); else if (view === 'setup') renderSetup(); else renderToday(); renderDock(); }
+function rerenderKeep() { const y = scrollY; render(); scrollTo(0, y); }
+function route() { const h = location.hash.slice(1); view = ['days', 'shop', 'setup'].includes(h) ? h : 'today'; render(); scrollTo(0, 0); }
+function goDay(n) { dayN = clampDay(n); if (location.hash !== '#today' && view !== 'today') location.hash = 'today'; else { view = 'today'; render(); scrollTo(0, 0); } }
+const viewTop = () => { const v = $('#view'); scrollTo(0, Math.max(0, v.getBoundingClientRect().top + scrollY - 8)); };
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) { if (e.target.classList.contains('ov')) closeOv('#' + e.target.id); return; }
+  const a = b.dataset.act, k = b.dataset.k;
+  switch (a) {
+    case 'today': goDay(ramadanDay()); break;
+    case 'goday': goDay(Number(b.dataset.n)); break;
+    case 'lang': openLang(); break;
+    case 'setlang': S.lng = k; stripDay = 0; save(); closeOv('#sheet'); render(); if (CK) renderCook(); toast(LNAME[k]); break;
+    case 'pick': { const set = drafts[dayN] || (drafts[dayN] = new Set()); const on = !set.has(k); if (on) set.add(k); else set.delete(k); b.setAttribute('aria-pressed', on); const c = $('#pcount'); if (c) c.textContent = set.size; const g = $('.go'); if (g) g.disabled = !set.size; const all = choices(dayN).every(x => set.has(x.k)), pa = $('[data-act=pickall]'); if (pa) pa.textContent = all ? L(['Clear all', 'सब हटाएँ', 'Alisin lahat', 'إلغاء الكل']) : L(['Choose everything', 'सब चुनें', 'Piliin lahat', 'اختيار الكل']); break; }
+    case 'pickall': { const all = choices(dayN), set = drafts[dayN] || new Set(); drafts[dayN] = all.every(x => set.has(x.k)) ? new Set() : new Set(all.map(x => x.k)); rerenderKeep(); break; }
+    case 'picklike': { const prev = pickOf(dayN - 1); if (!prev) break; const kinds = new Set([...prev].map(kindOf)); drafts[dayN] = new Set(choices(dayN).filter(c => kinds.has(kindOf(c.k))).map(c => c.k)); rerenderKeep(); break; }
+    case 'pickcancel': editDay = null; delete drafts[dayN]; render(); viewTop(); break;
+    case 'pickdone': { const set = drafts[dayN]; if (!set || !set.size) break; S.pick[dayN] = [...set]; delete drafts[dayN]; editDay = null; save(); render(); viewTop(); toast(X('Here are your recipes for today.', 'ये रहीं आज की रेसिपी।', 'Narito ang mga recipe mo ngayon.', 'هذه وصفاتك لليوم.')); break; }
+    case 'pickedit': editDay = dayN; drafts[dayN] = new Set(S.pick[dayN] || []); render(); viewTop(); break;
+    case 'rec': openRec(b.dataset.m, k); break;
+    case 'close': closeOv('#sheet'); break;
+    case 'unpeek': { const bk = sheet && sheet.back; if (bk) openRec(bk.m, bk.k); else closeOv('#sheet'); break; }
+    case 'peek': openPeek(b.dataset.r); break;
+    case 'measures': openMeasures(); break;
+    case 'done': {
+      const on = !S.done[k]; if (on) S.done[k] = 1; else delete S.done[k]; save();
+      if (on) { burst(b); const n = Number(k.split(':')[0]), p = pickOf(n), all = p && [...p].every(x => S.done[n + ':' + x]); toast(all ? X(`Day ${n} complete. Shabash!`, `दिन ${n} पूरा। शाबाश!`, `Tapos na ang araw ${n}. Magaling!`, `اكتمل اليوم ${n}. أحسنت!`) : X('Marked as done', 'पूरा हुआ', 'Tapos na', 'تم')); }
+      rerenderKeep(); break;
+    }
+    case 'tick': { const on = !S.tick[k]; if (on) S.tick[k] = 1; else delete S.tick[k]; save(); b.setAttribute('aria-pressed', on); const li = b.closest('li'); if (li) li.classList.toggle('got', on); break; }
+    case 'stick': { const on = !S.shop[k]; if (on) S.shop[k] = 1; else delete S.shop[k]; save(); b.setAttribute('aria-pressed', on); b.closest('.si').classList.toggle('got', on); break; }
+    case 'ppl': { S.ppl[k] = Math.min(40, Math.max(1, (S.ppl[k] || 1) + Number(b.dataset.d))); save(); if (!$('#sheet').hidden) refreshSheet(); rerenderKeep(); break; }
+    case 'pt': { const lim = { lead: [15, 120], din: [0, 120], fa: [-30, 30], ma: [-30, 30] }[k]; if (!lim) break; S.pt[k] = Math.min(lim[1], Math.max(lim[0], (Number(S.pt[k]) || 0) + Number(b.dataset.d))); save(); rerenderKeep(); break; }
+    case 'cook': openCook(b.dataset.r, Number(b.dataset.f)); break;
+    case 'closecook': closeOv('#cook'); break;
+    case 'cnext': stepBy(1); break;
+    case 'cprev': stepBy(-1); break;
+    case 'speak': speakStep(); break;
+    case 'timer': startTimer(b.dataset.r, Number(b.dataset.i)); break;
+    case 'stoptimer': S.timers = S.timers.filter(t => t.id !== b.dataset.id); save(); renderDock(); break;
+    case 'goshop': shopKey = k; location.hash = 'shop'; break;
+    case 'range': shopKey = k; renderShop(); break;
+    case 'share': { const txt = shopText(); try { navigator.share({ text: txt }).catch(err => { if (!err || err.name !== 'AbortError') manualCopy(txt); }); } catch (err) { manualCopy(txt); } break; }
+    case 'copy': { const txt = shopText(); try { navigator.clipboard.writeText(txt).then(() => toast(L(T.copied)), () => manualCopy(txt)); } catch (err) { manualCopy(txt); } break; }
+    case 'reset': if (b.dataset.armed) { S.done = {}; S.tick = {}; S.shop = {}; S.pick = {}; for (const x in drafts) delete drafts[x]; editDay = null; save(); toast(X('Everything cleared', 'सब हटा दिया', 'Nabura na lahat', 'تم مسح كل شيء')); render(); } else { b.dataset.armed = 1; b.textContent = L(['Tap again to clear', 'हटाने के लिए फिर दबाएँ', 'Pindutin ulit para burahin', 'اضغط مرة أخرى للمسح']); setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = L(['Clear', 'हटाएँ', 'Burahin', 'مسح']); } }, 4000); } break;
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'start' && /^\d{4}-\d{2}-\d{2}$/.test(t.value)) { S.start = t.value; save(); const rd = ramadanDay(); dayN = clampDay(rd < 1 ? 1 : rd); toast(X('Start date saved', 'तारीख़ सेव हो गई', 'Na-save ang petsa', 'تم حفظ تاريخ البداية')); }
+  if (t.id === 'city' && CITIES[t.value]) { S.pt.city = t.value; save(); toast(L(T.saved)); }
+  if (t.id === 'wa') { const d = waNum(t.value); if (t.value.trim() && (d.length < 8 || d.length > 15)) { toast(X('Check the number: digits only, with the country code.', 'नंबर जाँचें: सिर्फ़ अंक, देश के कोड के साथ।', 'Suriin ang numero: mga digit lang, kasama ang country code.', 'تحقق من الرقم: أرقام فقط مع رمز الدولة.'), true); return; } S.wa = d; t.value = d; save(); toast(L(T.saved)); }
+  if (t.id === 'wl') { S.wl = LANGS.includes(t.value) ? t.value : ''; save(); toast(L(T.saved)); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!$('#cook').hidden) closeOv('#cook'); else if (!$('#sheet').hidden) closeOv('#sheet'); }
+  if (!$('#cook').hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) stepBy((e.key === 'ArrowRight') !== (S.lng === 'ar') ? 1 : -1);
+});
+function manualCopy(txt) {
+  sheet = { t: 'copy' };
+  showOv('#sheet', sheetHead('m-peek', 'u-copy', L(T.copy), L(['Select all and copy', 'सब चुनकर कॉपी करें', 'Piliin lahat at kopyahin', 'حدّد الكل وانسخ'])) + `<div class="pb"><textarea readonly style="width:100%;height:65vh;font:15px/1.4 var(--ft);padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)">${esc(txt)}</textarea></div>`);
+  const ta = $('#sheet textarea'); ta.focus(); ta.select();
+}
+window.addEventListener('hashchange', route);
+
+const b64u = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((x.length + 3) % 4)), c => c.charCodeAt(0));
+async function readData(st) {
+  let k = null;
+  try { k = new URLSearchParams(location.search).get('k'); } catch (e) {}
+  try { if (k) localStorage.setItem(KEY + ':k', k); else k = localStorage.getItem(KEY + ':k'); } catch (e) {}
+  if (k) {
+    const gz = typeof DecompressionStream === 'function', res = await fetch(gz ? 'data.bin' : 'data.raw.bin', { cache: 'no-cache' });
+    if (res.ok) {
+      const buf = new Uint8Array(await res.arrayBuffer());
+      let plain;
+      try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, await crypto.subtle.importKey('raw', b64u(k), 'AES-GCM', false, ['decrypt']), buf.slice(12)); }
+      catch (e) { try { localStorage.removeItem(KEY + ':k'); } catch (e2) {} throw Object.assign(new Error('key'), { why: 'key' }); }
+      if (!gz) return new TextDecoder().decode(plain);
+      return await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    }
+  }
+  const res = await fetch('data.json'); if (!res.ok) throw Object.assign(new Error(res.status), { why: res.status === 404 && /github\.io$/.test(location.hostname) ? 'link' : 'net' });
+  if (!(res.body && res.body.getReader)) return res.text();
+  const rd = res.body.getReader(), dec = new TextDecoder(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; parts.push(dec.decode(value, { stream: true })); st.textContent = `${L(LOADING)} ${Math.round(got / 1024)} KB`; }
+  parts.push(dec.decode()); return parts.join('');
+}
+const LOADING = ['Loading recipes…', 'रेसिपी लोड हो रही हैं…', 'Nilo-load ang mga recipe…', 'جارٍ تحميل الوصفات…'];
+(async () => {
+  const st = $('#loading');
+  document.documentElement.lang = S.lng === 'tl' ? 'fil' : S.lng; document.documentElement.dir = S.lng === 'ar' ? 'rtl' : 'ltr';
+  st.textContent = L(LOADING);
+  try {
+    for (const r of JSON.parse(await readData(st))) { if (r.t === 'i') I[r.k] = r; else if (r.t === 'r') R[r.id] = r; else if (r.t === 'd') DAYS[r.d - 1] = r; }
+  } catch (e) {
+    st.textContent = L(e.why === 'link' || e.why === 'key'
+      ? ['Open this page with the full link you were sent. It ends with ?k= and a code.', 'यह पेज पूरे लिंक से खोलें जो आपको भेजा गया था। उसके आख़िर में ?k= और एक कोड होता है।', 'Buksan ang page gamit ang buong link na ipinadala sa iyo. Nagtatapos ito sa ?k= at isang code.', 'افتح هذه الصفحة بالرابط الكامل الذي أُرسل إليك. ينتهي الرابط بـ ?k= ورمز.']
+      : ['Could not load the recipes. Check the internet connection and reload the page.', 'रेसिपी लोड नहीं हो पाईं। इंटरनेट देखें और पेज दोबारा खोलें।', 'Hindi ma-load ang mga recipe. Tingnan ang internet at i-reload ang page.', 'تعذّر تحميل الوصفات. تحقق من الإنترنت وأعد تحميل الصفحة.']);
+    return;
+  }
+  const now = Date.now(); S.timers = (S.timers || []).filter(t => now - t.end < 30 * 60000);
+  const rd = ramadanDay(); dayN = clampDay(rd < 1 ? 1 : rd);
+  if (location.hash === '#settings') { try { history.replaceState(null, '', '#setup'); } catch (e) {} }
+  route();
+})();
+}
+</script>
+</body>
+</html>
